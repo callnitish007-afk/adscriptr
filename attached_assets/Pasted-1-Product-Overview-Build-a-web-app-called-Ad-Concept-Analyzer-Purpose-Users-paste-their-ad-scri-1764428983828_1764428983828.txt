@@ -1,0 +1,336 @@
+1. Product Overview
+
+Build a web app called Ad Concept Analyzer.
+
+Purpose:
+Users paste their ad script or concept, select the ad goal and audience type, and the system returns a psychology-backed performance report using mental models and cognitive biases.
+
+This tool predicts:
+
+How well the ad will perform
+
+Why the script works / doesn’t work
+
+What biases it uses
+
+What’s missing
+
+How to improve it
+
+V1 is a single-flow, clean, minimal app with:
+Input → AI Analysis → Report Page
+
+2. Core User Flow (Required)
+Step 1 — Input Page
+
+Create a clean, minimal input page with:
+
+Textarea: “Paste your ad script or raw idea”
+
+Dropdown: Ad Goal
+
+Awareness
+
+Clicks
+
+Conversions
+
+Leads
+
+Dropdown or toggle: Audience Type
+
+Cold audience
+
+Warm audience
+
+Button: Analyze Script (Primary CTA)
+
+All UI should feel premium, like a clean dashboard.
+
+Step 2 — Backend Action
+
+When the user clicks Analyze Script:
+
+Send the input to OpenAI using the Chat Completion API.
+
+Use the provided AI Prompt (below).
+
+Return strict JSON.
+
+Parse JSON into structured UI blocks.
+
+Step 3 — Report Page
+
+After API response, show a structured “Ad Psychology Report”.
+
+Sections required:
+
+1. Hook Score
+
+Numerical score (0–100)
+
+Tag-style summary text
+
+2. Performance Prediction
+
+Cold audience score (0–100)
+
+Warm audience score (0–100)
+
+3. Cognitive Biases Used
+
+List format:
+
+Bias name
+
+Explanation of how the script uses it
+
+Strength score (0–10)
+
+4. Missing Biases + Suggestions
+
+List format:
+
+Bias missing
+
+How to integrate it into the script
+
+5. Mental Models Applied
+
+First Principles
+
+Inversion
+
+JTBD
+
+Story Arc
+
+OODA Loop
+
+5-Second Test
+
+Each with:
+
+Explanation
+
+What the script does well
+
+What can be improved
+
+6. Script Improvements
+
+Generate a concise list of improvements (max 10 bullets).
+
+7. Alternative Hooks (5 hooks)
+
+Each hook must be:
+
+Short
+
+Scroll-stopping
+
+Audience-appropriate
+
+Bias-driven
+
+8. Shot List (Max 8 shots)
+
+Shot-by-shot instructions:
+
+Shot type
+
+Camera angle
+
+What is spoken/shown
+
+Purpose (which bias it activates)
+
+9. Pacing Suggestions
+
+What to cut
+
+What to shorten
+
+What to move earlier/later
+
+Ideal runtime range
+
+Step 4 — Actions on Report Page
+
+Include:
+
+Button: Run another analysis
+
+(Optional) Button: Download as PDF
+(If not supported natively, skip)
+
+3. AI Prompt (Copy As-Is Inside Lovable Action)
+
+Use this exact prompt:
+
+SYSTEM PROMPT:
+You are a senior performance marketer, behavioral psychology expert, and cognitive bias specialist.
+Your job is to evaluate ad scripts and output valid JSON only.
+
+USER PROMPT:
+
+Analyze the following ad script based on cognitive science, behavioral psychology, and proven D2C ad structures.
+
+Ad Goal: {{ad_goal}}
+Audience Type: {{audience_type}}
+Script:
+"""
+{{user_script}}
+"""
+
+Return strictly valid JSON with this structure:
+
+{
+"hook_score": number (0-100),
+"cold_score": number (0-100),
+"warm_score": number (0-100),
+
+"biases_used": [
+{
+"name": "string",
+"explanation": "string",
+"strength": number (0-10)
+}
+],
+
+"missing_biases": [
+{
+"name": "string",
+"how_to_add": "string"
+}
+],
+
+"mental_models": [
+{
+"model": "string",
+"what_it_means": "string",
+"script_analysis": "string"
+}
+],
+
+"improvements": [
+"string"
+],
+
+"alternative_hooks": [
+"string"
+],
+
+"shot_list": [
+{
+"shot": "string",
+"camera": "string",
+"action": "string",
+"purpose": "string"
+}
+],
+
+"pacing": "string"
+}
+
+Output only raw JSON. No commentary.
+
+4. UI Requirements
+Vibe
+
+Minimal
+
+Clean
+
+Light theme
+
+Airy spacing
+
+Notion-style panels or cards
+
+No clutter
+
+Focus on clarity
+
+Report Page Layout
+
+Use expandable sections or cards.
+
+Order:
+
+Header → “Your Ad Concept Report”
+
+Hook Score card
+
+Cold vs Warm chart or two numeric badges
+
+Cognitive biases (list)
+
+Missing biases
+
+Mental models
+
+Improvements
+
+Alternative hooks
+
+Shot list
+
+Pacing analysis
+
+Button: Run new analysis
+
+5. Technical Requirements
+Data Handling
+
+No user accounts needed for V1
+
+No database needed
+
+All processing happens in the backend API call
+
+Integrations
+
+Add OpenAI API key as a Lovable secret
+
+Use Chat Completions
+
+Return strictly JSON
+
+Performance
+
+Response should render instantly after JSON parsing
+
+If JSON parsing fails, show fallback text block
+
+6. Success Criteria (V1)
+
+A successful V1 must:
+
+Accept any user script
+
+Analyze it using mental models + cognitive biases
+
+Generate a clean, multi-section report
+
+Load instantly without errors
+
+Look clean and premium
+
+Work without login or database
+
+7. Stretch goals (optional, not needed for MVP)
+
+Script history
+
+Export as PDF
+
+User accounts
+
+Saved reports
+
+Shareable link
+
+Multi-language support
+
+Ability to upload audio/video for analysi
