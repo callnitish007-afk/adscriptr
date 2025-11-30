@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { analyzeCopy, type AnalysisInput } from "./openai";
+import { storage } from "./storage";
+import { insertBlogSchema } from "@shared/schema";
 import { z } from "zod";
 
 const analyzeSchema = z.object({
@@ -22,6 +24,99 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // Blog routes
+  app.get('/api/blogs', async (req: any, res) => {
+    try {
+      const publishedOnly = req.query.published === 'true';
+      const blogs = await storage.getBlogs(publishedOnly);
+      res.json(blogs);
+    } catch (error) {
+      console.error("Error fetching blogs:", error);
+      res.status(500).json({ message: "Failed to fetch blogs" });
+    }
+  });
+
+  app.get('/api/blogs/:id', async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog ID" });
+      }
+      const blog = await storage.getBlogById(id);
+      if (!blog) {
+        return res.status(404).json({ message: "Blog not found" });
+      }
+      res.json(blog);
+    } catch (error) {
+      console.error("Error fetching blog:", error);
+      res.status(500).json({ message: "Failed to fetch blog" });
+    }
+  });
+
+  app.get('/api/blogs/slug/:slug', async (req: any, res) => {
+    try {
+      const blog = await storage.getBlogBySlug(req.params.slug);
+      if (!blog) {
+        return res.status(404).json({ message: "Blog not found" });
+      }
+      res.json(blog);
+    } catch (error) {
+      console.error("Error fetching blog:", error);
+      res.status(500).json({ message: "Failed to fetch blog" });
+    }
+  });
+
+  app.post('/api/blogs', async (req: any, res) => {
+    try {
+      const validation = insertBlogSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Invalid request",
+          errors: validation.error.flatten().fieldErrors 
+        });
+      }
+      const blog = await storage.createBlog(validation.data);
+      res.status(201).json(blog);
+    } catch (error) {
+      console.error("Error creating blog:", error);
+      res.status(500).json({ message: "Failed to create blog" });
+    }
+  });
+
+  app.patch('/api/blogs/:id', async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog ID" });
+      }
+      const blog = await storage.updateBlog(id, req.body);
+      if (!blog) {
+        return res.status(404).json({ message: "Blog not found" });
+      }
+      res.json(blog);
+    } catch (error) {
+      console.error("Error updating blog:", error);
+      res.status(500).json({ message: "Failed to update blog" });
+    }
+  });
+
+  app.delete('/api/blogs/:id', async (req: any, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ message: "Invalid blog ID" });
+      }
+      const deleted = await storage.deleteBlog(id);
+      if (!deleted) {
+        return res.status(404).json({ message: "Blog not found" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting blog:", error);
+      res.status(500).json({ message: "Failed to delete blog" });
+    }
+  });
+
   // Contact form route
   app.post('/api/contact', async (req: any, res) => {
     try {
