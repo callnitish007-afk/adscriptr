@@ -8,6 +8,7 @@ import BiasOpportunitiesCard from "@/components/BiasOpportunitiesCard";
 import LineByLineCard from "@/components/LineByLineCard";
 import RewrittenCopyCard from "@/components/RewrittenCopyCard";
 import ABTestsCard from "@/components/ABTestsCard";
+import MultiVariantCard from "@/components/MultiVariantCard";
 import LoadingState from "@/components/LoadingState";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw } from "lucide-react";
@@ -59,6 +60,13 @@ interface CopyAnalysisResult {
     what_to_test: string;
     hypothesis: string;
     framework: string;
+  }[];
+  ab_variants?: {
+    variant: string;
+    principle: string;
+    principle_explanation: string;
+    full_copy: string;
+    why_this_angle: string;
   }[];
 }
 
@@ -192,6 +200,10 @@ export default function Home() {
             <LineByLineCard items={analysisResult.line_by_line} />
 
             <RewrittenCopyCard copy={analysisResult.rewritten_copy} />
+
+            {analysisResult.ab_variants && analysisResult.ab_variants.length > 0 && (
+              <MultiVariantCard variants={analysisResult.ab_variants} />
+            )}
 
             <ABTestsCard tests={analysisResult.ab_tests} />
           </div>

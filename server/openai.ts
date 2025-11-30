@@ -56,6 +56,13 @@ export interface CopyAnalysisResult {
     hypothesis: string;
     framework: string;
   }[];
+  ab_variants: {
+    variant: string;
+    principle: string;
+    principle_explanation: string;
+    full_copy: string;
+    why_this_angle: string;
+  }[];
 }
 
 const SYSTEM_PROMPT = `You are an expert direct response copywriter with deep knowledge of cognitive psychology and behavioral economics. Your analysis must be SPECIFIC, DEEP, and ACTIONABLE - not vague generalities.
@@ -206,6 +213,43 @@ This must score 10/10 on re-analysis. Keep what works, fix what's broken.>",
       "what_to_test": "<specific variable>",
       "hypothesis": "<why this might work better, with framework reference>",
       "framework": "<principle behind the test>"
+    }
+  ],
+  "ab_variants": [
+    {
+      "variant": "A",
+      "principle": "Loss Aversion",
+      "principle_explanation": "People hate losing more than they enjoy gaining. Frame around what they're losing/wasting by NOT acting.",
+      "full_copy": "<COMPLETE ad rewrite emphasizing loss aversion angle. Example: 'Stop wasting £200/month on takeaways that taste like disappointment...' - focus on what they lose, waste, miss out on by not acting>",
+      "why_this_angle": "<why loss aversion would work for ${input.targetAudience} specifically>"
+    },
+    {
+      "variant": "B",
+      "principle": "Social Proof",
+      "principle_explanation": "People follow what others do. Show them they're joining a crowd, not being the first.",
+      "full_copy": "<COMPLETE ad rewrite emphasizing social proof angle. Example: 'Join 10,000+ happy customers...' - lead with numbers, ratings, testimonials, community>",
+      "why_this_angle": "<why social proof would work for ${input.targetAudience} specifically>"
+    },
+    {
+      "variant": "C",
+      "principle": "Scarcity",
+      "principle_explanation": "Limited availability increases perceived value. People want what they might not be able to get.",
+      "full_copy": "<COMPLETE ad rewrite emphasizing scarcity angle. Example: 'Only 47 left in stock...' 'January batch selling out...' - focus on limited time, limited quantity, exclusive access>",
+      "why_this_angle": "<why scarcity would work for ${input.targetAudience} specifically>"
+    },
+    {
+      "variant": "D",
+      "principle": "Identity",
+      "principle_explanation": "People buy to reinforce who they are or want to be. Make the product part of their identity story.",
+      "full_copy": "<COMPLETE ad rewrite emphasizing identity angle. Example: 'For people who refuse to settle for mediocre...' 'You're not the type to...' - focus on who they ARE, tribe they belong to>",
+      "why_this_angle": "<why identity framing would work for ${input.targetAudience} specifically>"
+    },
+    {
+      "variant": "E",
+      "principle": "Curiosity Gap",
+      "principle_explanation": "Open a loop the brain needs to close. Create an information gap that can only be filled by taking action.",
+      "full_copy": "<COMPLETE ad rewrite emphasizing curiosity gap angle. Example: 'The one thing restaurant chefs don't want you to know...' 'I discovered why my biryani always failed...' - create mystery, open loops>",
+      "why_this_angle": "<why curiosity gap would work for ${input.targetAudience} specifically>"
     }
   ]
 }
