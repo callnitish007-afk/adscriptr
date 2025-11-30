@@ -2,12 +2,12 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import InputForm, { FormData } from "@/components/InputForm";
 import ScoreCard from "@/components/ScoreCard";
-import BiasCard from "@/components/BiasCard";
-import MentalModelCard from "@/components/MentalModelCard";
-import ImprovementsList from "@/components/ImprovementsList";
-import HooksList from "@/components/HooksList";
-import ShotListTable from "@/components/ShotListTable";
-import PacingCard from "@/components/PacingCard";
+import WorkingCard from "@/components/WorkingCard";
+import IssuesCard from "@/components/IssuesCard";
+import BiasOpportunitiesCard from "@/components/BiasOpportunitiesCard";
+import LineByLineCard from "@/components/LineByLineCard";
+import RewrittenCopyCard from "@/components/RewrittenCopyCard";
+import ABTestsCard from "@/components/ABTestsCard";
 import LoadingState from "@/components/LoadingState";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw } from "lucide-react";
@@ -16,23 +16,44 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
-interface AnalysisResult {
-  hook_score: number;
-  cold_score: number;
-  warm_score: number;
-  biases_used: { name: string; explanation: string; strength: number }[];
-  missing_biases: { name: string; how_to_add: string }[];
-  mental_models: { model: string; what_it_means: string; script_analysis: string }[];
-  improvements: string[];
-  alternative_hooks: string[];
-  shot_list: { shot: string; camera: string; action: string; purpose: string }[];
-  pacing: string;
+interface CopyAnalysisResult {
+  overall_score: number;
+  score_justification: string;
+  whats_working: {
+    element: string;
+    why_it_works: string;
+    principle: string;
+  }[];
+  critical_issues: {
+    issue: string;
+    why_broken: string;
+    principle_violated: string;
+    performance_impact: string;
+  }[];
+  bias_opportunities: {
+    bias: string;
+    how_to_apply: string;
+    expected_impact: string;
+  }[];
+  line_by_line: {
+    section: string;
+    analysis: string;
+    mental_model: string;
+    rewrite: string;
+  }[];
+  rewritten_copy: string;
+  ab_tests: {
+    test_number: number;
+    what_to_test: string;
+    hypothesis: string;
+    framework: string;
+  }[];
 }
 
 export default function Home() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
+  const [analysisResult, setAnalysisResult] = useState<CopyAnalysisResult | null>(null);
   const [lastFormData, setLastFormData] = useState<FormData | null>(null);
 
   const analyzeMutation = useMutation({
@@ -42,7 +63,7 @@ export default function Home() {
       if (!response.ok) {
         throw new Error(result.message || "Analysis failed");
       }
-      return result as AnalysisResult;
+      return result as CopyAnalysisResult;
     },
     onSuccess: (result) => {
       setAnalysisResult(result);
@@ -90,10 +111,10 @@ export default function Home() {
           <div className="max-w-2xl mx-auto pt-8 md:pt-16">
             <div className="text-center mb-8 md:mb-12 space-y-4">
               <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">
-                Analyze Your Ad Script
+                Analyze Your Ad Copy
               </h1>
               <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-                Get psychology-backed insights to improve your ad performance using cognitive biases and mental models.
+                Get psychology-backed insights to improve your CTR and conversion rates using cognitive biases and persuasion frameworks.
               </p>
             </div>
             <InputForm onSubmit={handleSubmit} isLoading={analyzeMutation.isPending} />
@@ -119,7 +140,7 @@ export default function Home() {
                   <ArrowLeft className="h-4 w-4" />
                 </Button>
                 <h1 className="font-display text-2xl md:text-3xl font-bold">
-                  Your Ad Concept Report
+                  Copy Analysis Report
                 </h1>
               </div>
               <Button 
@@ -133,45 +154,26 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="max-w-md">
               <ScoreCard 
-                title="Hook Score" 
-                score={analysisResult.hook_score} 
-                description="Measures attention-grabbing power"
-              />
-              <ScoreCard 
-                title="Cold Audience" 
-                score={analysisResult.cold_score} 
-                description="Performance with new viewers"
-              />
-              <ScoreCard 
-                title="Warm Audience" 
-                score={analysisResult.warm_score} 
-                description="Performance with familiar viewers"
+                title="Overall Score" 
+                score={analysisResult.overall_score * 10}
+                description={analysisResult.score_justification}
               />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <BiasCard 
-                biases={analysisResult.biases_used}
-                type="used"
-              />
-              <BiasCard 
-                biases={analysisResult.missing_biases}
-                type="missing"
-              />
+              <WorkingCard items={analysisResult.whats_working} />
+              <IssuesCard items={analysisResult.critical_issues} />
             </div>
 
-            <MentalModelCard models={analysisResult.mental_models} />
+            <BiasOpportunitiesCard items={analysisResult.bias_opportunities} />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <ImprovementsList improvements={analysisResult.improvements} />
-              <HooksList hooks={analysisResult.alternative_hooks} />
-            </div>
+            <LineByLineCard items={analysisResult.line_by_line} />
 
-            <ShotListTable shots={analysisResult.shot_list} />
+            <RewrittenCopyCard copy={analysisResult.rewritten_copy} />
 
-            <PacingCard pacing={analysisResult.pacing} />
+            <ABTestsCard tests={analysisResult.ab_tests} />
           </div>
         )}
       </main>

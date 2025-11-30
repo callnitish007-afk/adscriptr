@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -13,9 +14,9 @@ import {
 import { Sparkles, Loader2 } from "lucide-react";
 
 export interface FormData {
-  script: string;
-  adGoal: string;
-  audienceType: string;
+  copy: string;
+  platform: string;
+  targetAudience: string;
 }
 
 interface InputFormProps {
@@ -24,67 +25,67 @@ interface InputFormProps {
 }
 
 export default function InputForm({ onSubmit, isLoading = false }: InputFormProps) {
-  const [script, setScript] = useState("");
-  const [adGoal, setAdGoal] = useState("");
-  const [audienceType, setAudienceType] = useState("");
+  const [copy, setCopy] = useState("");
+  const [platform, setPlatform] = useState("");
+  const [targetAudience, setTargetAudience] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (script && adGoal && audienceType) {
-      onSubmit({ script, adGoal, audienceType });
+    if (copy && platform && targetAudience) {
+      onSubmit({ copy, platform, targetAudience });
     }
   };
 
-  const isValid = script.trim().length > 0 && adGoal && audienceType;
+  const isValid = copy.trim().length > 0 && platform && targetAudience.trim().length > 0;
 
   return (
     <Card className="p-6 md:p-8">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
-          <Label htmlFor="script" className="text-sm font-medium">
-            Paste your ad script or raw idea
+          <Label htmlFor="copy" className="text-sm font-medium">
+            Paste your ad copy
           </Label>
           <Textarea
-            id="script"
-            placeholder="Enter your ad script, concept, or raw idea here..."
-            value={script}
-            onChange={(e) => setScript(e.target.value)}
+            id="copy"
+            placeholder="Enter your ad copy, headline, body text, or landing page content here..."
+            value={copy}
+            onChange={(e) => setCopy(e.target.value)}
             className="min-h-64 resize-none text-base"
-            data-testid="input-script"
+            data-testid="input-copy"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
-            <Label htmlFor="adGoal" className="text-sm font-medium">
-              Ad Goal
+            <Label htmlFor="platform" className="text-sm font-medium">
+              Platform
             </Label>
-            <Select value={adGoal} onValueChange={setAdGoal}>
-              <SelectTrigger id="adGoal" data-testid="select-ad-goal">
-                <SelectValue placeholder="Select your ad goal" />
+            <Select value={platform} onValueChange={setPlatform}>
+              <SelectTrigger id="platform" data-testid="select-platform">
+                <SelectValue placeholder="Select platform" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="awareness">Awareness</SelectItem>
-                <SelectItem value="clicks">Clicks</SelectItem>
-                <SelectItem value="conversions">Conversions</SelectItem>
-                <SelectItem value="leads">Leads</SelectItem>
+                <SelectItem value="facebook">Facebook / Meta</SelectItem>
+                <SelectItem value="google">Google Ads</SelectItem>
+                <SelectItem value="tiktok">TikTok</SelectItem>
+                <SelectItem value="landing-page">Landing Page</SelectItem>
+                <SelectItem value="email">Email</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="audienceType" className="text-sm font-medium">
-              Audience Type
+            <Label htmlFor="targetAudience" className="text-sm font-medium">
+              Target Audience
             </Label>
-            <Select value={audienceType} onValueChange={setAudienceType}>
-              <SelectTrigger id="audienceType" data-testid="select-audience-type">
-                <SelectValue placeholder="Select audience type" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="cold">Cold Audience</SelectItem>
-                <SelectItem value="warm">Warm Audience</SelectItem>
-              </SelectContent>
-            </Select>
+            <Input
+              id="targetAudience"
+              placeholder="e.g., Small business owners aged 30-50"
+              value={targetAudience}
+              onChange={(e) => setTargetAudience(e.target.value)}
+              data-testid="input-target-audience"
+            />
           </div>
         </div>
 
@@ -103,7 +104,7 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
           ) : (
             <>
               <Sparkles className="mr-2 h-4 w-4" />
-              Analyze Script
+              Analyze Copy
             </>
           )}
         </Button>

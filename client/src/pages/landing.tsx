@@ -28,11 +28,11 @@ export default function Landing() {
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">
               Psychology-Backed
               <br />
-              <span className="text-primary">Ad Performance Analysis</span>
+              <span className="text-primary">Ad Copy Analysis</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-              Analyze your ad scripts using cognitive science and behavioral psychology. 
-              Get performance predictions, bias analysis, and actionable improvements.
+              Analyze your ad copy using cognitive psychology and behavioral economics. 
+              Get actionable feedback to improve CTR and conversion rates.
             </p>
             <div className="pt-4">
               <a href="/api/login">
@@ -51,27 +51,27 @@ export default function Landing() {
               <div className="mx-auto w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Target className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-display text-xl font-semibold">Performance Prediction</h3>
+              <h3 className="font-display text-xl font-semibold">Line-by-Line Analysis</h3>
               <p className="text-muted-foreground">
-                Get cold and warm audience scores to predict how your ad will perform before spending a dollar.
+                Get detailed breakdowns of every section with rewrites and mental model explanations.
               </p>
             </div>
             <div className="text-center space-y-4 p-6">
               <div className="mx-auto w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                 <Lightbulb className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-display text-xl font-semibold">Cognitive Bias Analysis</h3>
+              <h3 className="font-display text-xl font-semibold">Cognitive Bias Opportunities</h3>
               <p className="text-muted-foreground">
-                Discover which psychological biases your ad uses and which ones you're missing.
+                Discover untapped psychological principles that could boost your conversion rates.
               </p>
             </div>
             <div className="text-center space-y-4 p-6">
               <div className="mx-auto w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
                 <BarChart3 className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="font-display text-xl font-semibold">Actionable Improvements</h3>
+              <h3 className="font-display text-xl font-semibold">Production-Ready Rewrites</h3>
               <p className="text-muted-foreground">
-                Get specific suggestions, alternative hooks, and shot-by-shot instructions.
+                Get complete rewrites incorporating all insights plus A/B test recommendations.
               </p>
             </div>
           </div>
@@ -79,9 +79,9 @@ export default function Landing() {
 
         <section className="container mx-auto px-4 md:px-6 lg:px-8 py-16 border-t">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="font-display text-3xl font-bold">Ready to improve your ads?</h2>
+            <h2 className="font-display text-3xl font-bold">Ready to improve your copy?</h2>
             <p className="text-muted-foreground">
-              Join marketers who are using psychology to create high-converting ads.
+              Join marketers who are using cognitive psychology to create high-converting ads.
             </p>
             <a href="/api/login">
               <Button size="lg" data-testid="button-start-analyzing">
