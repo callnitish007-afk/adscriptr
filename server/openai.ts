@@ -1,7 +1,7 @@
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
 });
 
 export interface AnalysisInput {
@@ -89,28 +89,35 @@ Requirements:
 
 Be specific and actionable in all suggestions. Reference the actual content of the script in your analysis.`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-4o",
+  const response = await anthropic.messages.create({
+    model: "claude-3-5-sonnet-20241022",
+    max_tokens: 4000,
+    system: SYSTEM_PROMPT,
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: userPrompt }
     ],
-    response_format: { type: "json_object" },
-    temperature: 0.7,
-    max_tokens: 4000,
   });
 
-  const content = response.choices[0]?.message?.content;
+  const content = response.content[0];
   
-  if (!content) {
-    throw new Error("No response from OpenAI");
+  if (content.type !== "text") {
+    throw new Error("Unexpected response type from Claude");
+  }
+
+  const text = content.text;
+  
+  if (!text) {
+    throw new Error("No response from Claude");
   }
 
   try {
-    const result = JSON.parse(content) as AnalysisResult;
+    // Extract JSON from the response (Claude might wrap it in markdown code blocks)
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    const jsonString = jsonMatch ? jsonMatch[0] : text;
+    const result = JSON.parse(jsonString) as AnalysisResult;
     return result;
   } catch (error) {
-    console.error("Failed to parse OpenAI response:", content);
+    console.error("Failed to parse Claude response:", text);
     throw new Error("Failed to parse analysis results");
   }
 }
