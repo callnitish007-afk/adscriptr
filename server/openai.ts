@@ -221,20 +221,39 @@ Respond in this exact JSON format:
     {"bias": "<technique that would work for THIS audience>", "how_to_apply": "<exact text to add, written for ${input.platform} style>", "expected_impact": "<specific to their goal>"}
   ],
   "line_by_line": [
-    {"section": "<quote original>", "analysis": "<specific to their context>", "mental_model": "<how ${input.targetAudience} thinks about this>", "rewrite": "<${input.platform}-native style, casual, production-ready>"}
+    {"section": "<quote original>", "analysis": "<specific to their context>", "mental_model": "<how ${input.targetAudience} thinks about this>", "rewrite": "<ONLY if this section needs fixing - otherwise say 'works as-is'>"}
   ],
-  "rewritten_copy": "<complete rewrite in ${input.platform} native style - if TikTok make it raw/unfiltered, if Instagram make it aesthetic/aspirational, if Facebook slightly more direct - production ready>",
+  "rewritten_copy": "<the OPTIMIZED version - keep what works, fix what's broken, add what's missing. This copy MUST score 10/10 if re-analyzed>",
   "ab_tests": [
     {"test_number": 1, "what_to_test": "<specific to their context>", "hypothesis": "<why this might work better for ${input.targetAudience}>", "framework": "<the principle>"}
   ]
 }
 
 CRITICAL REQUIREMENTS:
+
+LINE-BY-LINE RULES:
+- ONLY include sections that actually need fixing
+- If a line/section works well, DO NOT include it in line_by_line - or if you must mention it, say "works as-is" for rewrite
+- Don't rewrite for the sake of rewriting - only fix what's broken
+- Typically 2-4 sections need fixing, not the entire copy
+
+REWRITTEN COPY RULES - THIS IS THE MOST IMPORTANT PART:
+- The rewritten_copy must be PRODUCTION-READY
+- Keep everything that already works from the original
+- Only change/add what's necessary to fix the issues
+- Add missing elements (trust signals, urgency, specificity, etc.) that were identified as lacking
+- When this rewritten copy is re-analyzed, it MUST score 10/10:
+  * Hook strength: 10/10 (pattern-interrupting, platform-native)
+  * Value clarity: 10/10 (crystal clear what they get)
+  * Emotional resonance: 10/10 (connects with ${input.targetAudience} specifically)
+  * Trust signals: 10/10 (credibility, proof, risk reversal present)
+  * CTA effectiveness: 10/10 (compelling, clear, matches ${input.campaignGoal} goal)
+- Don't rewrite the whole thing if only parts need fixing
+- The rewritten version should feel like a polished evolution, not a completely different ad
+
+OTHER RULES:
 - Every piece of feedback must reference their specific platform, product, audience, or goal
-- Rewrites must match ${input.platform} native content style exactly
 - Issues must explain why it's a problem FOR THIS SPECIFIC CONTEXT
-- Opportunities must be tailored to what ${input.targetAudience} would respond to
-- Do NOT give generic copywriting advice - make it specific to their situation
 - Quote exact text from their copy
 - Use everyday language, no marketing jargon`;
 
