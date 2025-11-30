@@ -135,9 +135,7 @@ export default function Home() {
         {showInput && (
           <div className="max-w-2xl mx-auto pt-8 md:pt-16">
             <div className="text-center mb-8 md:mb-12 space-y-4">
-              <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">
-                Analyze Your Ad Copy
-              </h1>
+              <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">Why Your Ads Get Clicks But Zero Sales</h1>
               <p className="text-muted-foreground max-w-xl mx-auto text-[16px]">Your copy is missing 5-7 psychological triggers elite marketers leverage. 
               See exactly which ones in 30 seconds.</p>
             </div>
