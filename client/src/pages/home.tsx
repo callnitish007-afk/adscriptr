@@ -10,6 +10,7 @@ import RewrittenCopyCard from "@/components/RewrittenCopyCard";
 import ABTestsCard from "@/components/ABTestsCard";
 import MultiVariantCard from "@/components/MultiVariantCard";
 import LoadingState from "@/components/LoadingState";
+import ContactSection from "@/components/ContactSection";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
@@ -206,6 +207,8 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      <ContactSection />
     </div>
   );
 }
