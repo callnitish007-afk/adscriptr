@@ -20,7 +20,7 @@ export default function Header({ onNewAnalysis, showNewAnalysisButton = false }:
                 <Brain className="h-5 w-5 text-primary-foreground" />
               </div>
               <span className="font-display text-xl font-semibold tracking-tight">
-                Ad Concept Analyzer
+                Ad Scriptr
               </span>
             </div>
           </Link>
