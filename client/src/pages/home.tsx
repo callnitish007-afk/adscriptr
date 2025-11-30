@@ -131,7 +131,6 @@ export default function Home() {
         showNewAnalysisButton={showReport} 
         onNewAnalysis={handleNewAnalysis}
       />
-      
       <main className="container mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12">
         {showInput && (
           <div className="max-w-2xl mx-auto pt-8 md:pt-16">
@@ -139,9 +138,8 @@ export default function Home() {
               <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight">
                 Analyze Your Ad Copy
               </h1>
-              <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-                Get psychology-backed insights to improve your clicks and sales using proven persuasion techniques.
-              </p>
+              <p className="text-muted-foreground max-w-xl mx-auto text-[16px]">Your copy is missing 5-7 psychological triggers elite marketers leverage. 
+              See exactly which ones in 30 seconds.</p>
             </div>
             <InputForm onSubmit={handleSubmit} isLoading={analyzeMutation.isPending} />
           </div>
@@ -207,7 +205,6 @@ export default function Home() {
           </div>
         )}
       </main>
-
       <ContactSection />
     </div>
   );
