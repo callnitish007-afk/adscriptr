@@ -105,11 +105,26 @@ When analyzing, reference these frameworks but EXPLAIN what they mean:
 
 # REWRITE FORMAT
 
-Your rewritten copy must have clear sections:
-- Hook: (attention-grabbing opener)
-- Problem Agitation: (make them feel the pain)
-- Solution: (introduce product)
-- Proof: (social proof, credibility)
+Your rewritten copy must flow as ONE CONTINUOUS NARRATIVE with labeled sections. The sections are structural labels for the marketer - but the COPY ITSELF must read as one cohesive story.
+
+CRITICAL: Hook and Problem Agitation are the SAME narrative beat - NOT two separate hooks!
+- Hook grabs attention with a specific scenario/statement
+- Problem Agitation CONTINUES that exact scenario, deepening the pain
+- They share the same protagonist, same situation, same emotional thread
+
+WRONG (two disconnected hooks):
+Hook: "Tired of cold pizza?"
+Problem Agitation: "You work hard all day..."  ← This starts a completely new thread!
+
+RIGHT (continuous narrative):
+Hook: "Spent $40 on delivery biryani that tasted like yellow rice with hope?"
+Problem Agitation: "You waited 45 minutes. Opened the box excited. First bite... disappointment. Again. That's the third time this month you've wasted money chasing a taste that never comes."  ← Same scenario, deepened!
+
+Section structure (but reads as one story):
+- Hook: (pattern-interrupting opener - specific scenario or bold statement)
+- Problem Agitation: (CONTINUE the hook's scenario - deepen the frustration, make them feel it viscerally)
+- Solution: (naturally introduce product as the answer to THAT specific problem)
+- Proof: (social proof, credibility - others who had the same problem)
 - Offer: (what they get, price framing)
 - Urgency: (why act now)
 - CTA: (clear next step)
@@ -196,17 +211,23 @@ Respond in JSON:
       "rewrite": "<SPECIFIC fix or 'works as-is'. Example: 'Better: \"Stop wasting £200/month on mediocre takeaways that taste nothing like home\"'>"
     }
   ],
-  "rewritten_copy": "<COMPLETE production-ready rewrite with sections labeled:
+  "rewritten_copy": "<COMPLETE production-ready rewrite that flows as ONE CONTINUOUS NARRATIVE with sections labeled:
 
-Hook: (pattern-interrupting opener)
-Problem Agitation: (make them feel the pain vividly)
-Solution: (introduce product naturally)
-Proof: (social proof, credibility)
+CRITICAL FLOW RULE: Hook and Problem Agitation must be the SAME story/scenario - NOT two different hooks!
+- Hook opens with a specific scenario or bold statement that grabs attention
+- Problem Agitation CONTINUES that EXACT scenario - same protagonist, same situation - and deepens the frustration
+- Solution naturally emerges as the answer to that specific problem
+- All sections should reference back to the narrative thread established in the Hook
+
+Hook: (pattern-interrupting opener with specific scenario)
+Problem Agitation: (CONTINUE the hook's scenario - deepen that exact frustration, don't start a new thread)
+Solution: (introduce product as the natural answer to THAT problem)
+Proof: (social proof from people who had the SAME problem from the hook)
 Offer: (clear value, price framing)
 Urgency: (why act now)
 CTA: (clear next step)
 
-This must score 10/10 on re-analysis. Keep what works, fix what's broken.>",
+This must score 10/10 on re-analysis. Keep what works, fix what's broken. The copy must read as one cohesive story from Hook through CTA.>",
   "ab_tests": [
     {
       "test_number": 1,
