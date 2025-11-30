@@ -149,6 +149,21 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
             </>
           )}
         </Button>
+
+        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground pt-2">
+          <div className="flex items-center gap-1.5">
+            <span className="text-primary font-semibold">✓</span>
+            <span>Free</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="text-primary font-semibold">✓</span>
+            <span>No signup</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="text-primary font-semibold">✓</span>
+            <span>Instant</span>
+          </div>
+        </div>
       </form>
     </Card>
   );
