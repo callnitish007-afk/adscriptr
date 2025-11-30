@@ -2,13 +2,13 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { analyzeAdScript, type AnalysisInput } from "./openai";
+import { analyzeCopy, type AnalysisInput } from "./openai";
 import { z } from "zod";
 
 const analyzeSchema = z.object({
-  script: z.string().min(1, "Script is required"),
-  adGoal: z.enum(["awareness", "clicks", "conversions", "leads"]),
-  audienceType: z.enum(["cold", "warm"]),
+  copy: z.string().min(1, "Copy is required"),
+  platform: z.enum(["facebook", "google", "tiktok", "landing-page", "email", "other"]),
+  targetAudience: z.string().min(1, "Target audience description is required"),
 });
 
 export async function registerRoutes(
@@ -30,7 +30,7 @@ export async function registerRoutes(
     }
   });
 
-  // Ad analysis route
+  // Copy analysis route
   app.post('/api/analyze', isAuthenticated, async (req: any, res) => {
     try {
       const validation = analyzeSchema.safeParse(req.body);
@@ -43,13 +43,13 @@ export async function registerRoutes(
       }
 
       const input: AnalysisInput = validation.data;
-      const result = await analyzeAdScript(input);
+      const result = await analyzeCopy(input);
       
       res.json(result);
     } catch (error) {
-      console.error("Error analyzing ad script:", error);
+      console.error("Error analyzing copy:", error);
       res.status(500).json({ 
-        message: error instanceof Error ? error.message : "Failed to analyze ad script" 
+        message: error instanceof Error ? error.message : "Failed to analyze copy" 
       });
     }
   });

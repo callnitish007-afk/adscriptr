@@ -5,89 +5,93 @@ const openai = new OpenAI({
 });
 
 export interface AnalysisInput {
-  script: string;
-  adGoal: string;
-  audienceType: string;
+  copy: string;
+  platform: string;
+  targetAudience: string;
 }
 
-export interface AnalysisResult {
-  hook_score: number;
-  cold_score: number;
-  warm_score: number;
-  biases_used: { name: string; explanation: string; strength: number }[];
-  missing_biases: { name: string; how_to_add: string }[];
-  mental_models: { model: string; what_it_means: string; script_analysis: string }[];
-  improvements: string[];
-  alternative_hooks: string[];
-  shot_list: { shot: string; camera: string; action: string; purpose: string }[];
-  pacing: string;
+export interface CopyAnalysisResult {
+  overall_score: number;
+  score_justification: string;
+  whats_working: {
+    element: string;
+    why_it_works: string;
+    principle: string;
+  }[];
+  critical_issues: {
+    issue: string;
+    why_broken: string;
+    principle_violated: string;
+    performance_impact: string;
+  }[];
+  bias_opportunities: {
+    bias: string;
+    how_to_apply: string;
+    expected_impact: string;
+  }[];
+  line_by_line: {
+    section: string;
+    analysis: string;
+    mental_model: string;
+    rewrite: string;
+  }[];
+  rewritten_copy: string;
+  ab_tests: {
+    test_number: number;
+    what_to_test: string;
+    hypothesis: string;
+    framework: string;
+  }[];
 }
 
-const SYSTEM_PROMPT = `You are an expert advertising strategist and cognitive psychologist who analyzes ad scripts through the lens of behavioral psychology, cognitive biases, and mental models.
+const SYSTEM_PROMPT = `You are an expert direct response copywriter and conversion optimization specialist with deep expertise in cognitive psychology, behavioral economics, and persuasion frameworks.
 
-Your task is to analyze advertising scripts and provide comprehensive feedback including:
-1. Hook effectiveness scores (0-100)
-2. Audience performance predictions for cold and warm audiences
-3. Cognitive biases used and missing
-4. Mental model analysis
-5. Actionable improvements
-6. Alternative hook suggestions
-7. Shot-by-shot production guidance
-8. Pacing recommendations
+Your role is to analyze marketing ad copy and provide actionable feedback to improve CTR and conversion rates through:
+- Cognitive Psychology Models (Dual Process Theory, Cognitive Load, Schema Theory, Attention Economics, Memory Encoding)
+- Behavioral Economics Principles (Loss Aversion, Anchoring, Scarcity, Social Proof, Endowment Effect, etc.)
+- Persuasion Frameworks (AIDA, PAS, BAB, The 4 Ps, FAB, Hero's Journey)
+- Copywriting Mechanics (Hook Strength, Value Proposition, Emotional Resonance, Specificity, Objection Handling, CTA)
+- Audience Psychology (Identity Theory, Motivational Drivers, Pain Points, Aspirations, Cultural Context)
 
 Always respond with valid JSON matching the exact structure requested.`;
 
-export async function analyzeAdScript(input: AnalysisInput): Promise<AnalysisResult> {
-  const userPrompt = `Analyze the following ad script/concept for a ${input.adGoal} campaign targeting a ${input.audienceType} audience.
+export async function analyzeCopy(input: AnalysisInput): Promise<CopyAnalysisResult> {
+  const userPrompt = `Analyze the following marketing ad copy for a ${input.platform} campaign targeting ${input.targetAudience}.
 
-AD SCRIPT/CONCEPT:
-${input.script}
+AD COPY:
+${input.copy}
 
 Provide a comprehensive analysis in the following JSON format:
 {
-  "hook_score": <number 0-100 rating the hook's attention-grabbing power>,
-  "cold_score": <number 0-100 predicting performance with cold audiences who don't know the brand>,
-  "warm_score": <number 0-100 predicting performance with warm audiences who are familiar>,
-  "biases_used": [
-    {"name": "<bias name>", "explanation": "<how it's used in the script>", "strength": <1-10>}
+  "overall_score": <number 1-10>,
+  "score_justification": "<brief explanation of the score>",
+  "whats_working": [
+    {"element": "<element>", "why_it_works": "<explanation>", "principle": "<cognitive principle>"}
   ],
-  "missing_biases": [
-    {"name": "<bias name>", "how_to_add": "<specific suggestion to incorporate this bias>"}
+  "critical_issues": [
+    {"issue": "<issue>", "why_broken": "<explanation>", "principle_violated": "<principle>", "performance_impact": "<impact>"}
   ],
-  "mental_models": [
-    {
-      "model": "<one of: First Principles, Inversion, JTBD, Story Arc, OODA Loop, 5-Second Test>",
-      "what_it_means": "<brief explanation of the model>",
-      "script_analysis": "<how well the script applies this model and suggestions>"
-    }
+  "bias_opportunities": [
+    {"bias": "<bias/principle>", "how_to_apply": "<specific application>", "expected_impact": "<impact>"}
   ],
-  "improvements": [
-    "<specific, actionable improvement suggestion>"
+  "line_by_line": [
+    {"section": "<original section>", "analysis": "<what's working/not working>", "mental_model": "<framework>", "rewrite": "<improved version>"}
   ],
-  "alternative_hooks": [
-    "<alternative hook text that could be more effective>"
-  ],
-  "shot_list": [
-    {
-      "shot": "<shot name/description>",
-      "camera": "<camera angle/type>",
-      "action": "<what happens in this shot>",
-      "purpose": "<psychological/marketing purpose>"
-    }
-  ],
-  "pacing": "<detailed pacing recommendations for the ad, including timing suggestions>"
+  "rewritten_copy": "<complete production-ready rewrite incorporating all insights>",
+  "ab_tests": [
+    {"test_number": 1, "what_to_test": "<what>", "hypothesis": "<why this might work>", "framework": "<mental model>"}
+  ]
 }
 
 Requirements:
-- Include 3-5 biases_used (common ones: Social Proof, Scarcity, Authority, Loss Aversion, Anchoring, Reciprocity, Liking, Commitment, Unity, Curiosity Gap)
-- Include 2-3 missing_biases that could strengthen the ad
-- Analyze all 6 mental models: First Principles, Inversion, JTBD, Story Arc, OODA Loop, 5-Second Test
-- Provide 5-8 specific improvements
-- Suggest 4-6 alternative hooks
-- Create a 5-7 shot production guide
-- Give detailed pacing advice with specific timing recommendations
+- Provide 3-5 items in whats_working, ranked by impact
+- Provide 3-5 critical issues, ranked by severity
+- Provide 3-5 bias opportunities not being leveraged
+- Analyze 4-6 key sections in line_by_line
+- Rewritten copy should be production-ready and incorporate all insights
+- Suggest 3-5 A/B test variations with specific hypotheses
 
-Be specific and actionable in all suggestions. Reference the actual content of the script in your analysis.`;
+Be specific, actionable, and reference the exact copywriting principles and cognitive psychology concepts at play.`;
 
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
@@ -107,7 +111,7 @@ Be specific and actionable in all suggestions. Reference the actual content of t
   }
 
   try {
-    const result = JSON.parse(content) as AnalysisResult;
+    const result = JSON.parse(content) as CopyAnalysisResult;
     return result;
   } catch (error) {
     console.error("Failed to parse OpenAI response:", content);
