@@ -310,69 +310,61 @@ RULES:
 
 function getPlatformContext(platform: string): string {
   const contexts: Record<string, string> = {
-    "facebook": `FACEBOOK/META - Older demographic (25-65+), longer attention spans. Critical requirements:
-    • Longer copy works here (up to 500+ words for right audience)
-    • Lead with relatable story or problem statement
-    • First 125 characters are crucial (that's what shows before "See More")
-    • Use line breaks and white space - walls of text don't convert
-    • Social proof is HUGE (comments, shares, reviews matter)
-    • Direct response copy works well - be explicit about the offer
-    • Emojis can work but use sparingly (1-3 max, not every line)
-    • Question hooks perform well ("Ever noticed how...?")
-    • Address objections directly in the copy
-    • Strong CTA - Facebook users expect to be sold to
-    
-    ALGORITHM INSIGHTS (Andromeda Update 2024-2025):
-    • Meta replaced old ad system with "Andromeda" - AI-powered delivery using 10,000x larger ML models
-    • Ad ranking = Bid Amount + Estimated Action Rate + Ad Quality (not just highest bidder!)
-    • Algorithm PREDICTS likelihood user will complete your objective (click, convert, engage)
-    • Narrow targeting is DEAD - broad targeting now outperforms micro-targeting
-    • Need 50+ conversion events to exit "Learning Phase" - before that, performance is unstable
-    • Ads need 8-15 genuinely DIFFERENT concepts (not minor variations) to let algorithm find winners
-    • Video completion rate and watch time are heavily weighted signals
-    • "Authentic engagement" (meaningful comments) ranks higher than vanity metrics (likes)
-    • Algorithm penalizes repetitive/recycled content - originality matters
-    • Reels format now auto-applied to all video - short-form video prioritized
-    • Algorithm maps users, contexts, and ads in high-dimensional space - matches based on BEHAVIOR patterns, not just demographics
-    
-    COPY IMPLICATIONS:
-    • Your hook must drive ENGAGEMENT (comments, shares) - algorithm rewards this with lower CPM
-    • Longer watch time = higher quality score = cheaper delivery
-    • Ask questions that prompt comments ("Anyone else feel this way?")
-    • Controversial/polarizing hooks get engagement but watch brand safety
-    • Story-based copy that keeps them reading signals quality to algorithm`,
-    
-    "instagram": `INSTAGRAM - Visual-first, aesthetic-obsessed audience. Critical requirements:
-    • Copy is secondary to visual - but still critical for conversion
-    • Keep primary text punchy (125 chars visible, then truncated)
-    • Lifestyle and aspiration > features and specs
-    • User-generated content style outperforms polished ads
-    • Stories/Reels copy: ultra-short, punchy, action-oriented
-    • Hashtags can extend reach (use 3-5 relevant ones)
-    • Aesthetic consistency matters - copy tone should match visual vibe
-    • Influencer-style voice works ("obsessed with this", "game-changer")
-    • Carousel ads: hook in first slide, value in middle, CTA at end
-    • Bio link CTAs crucial ("Link in bio" actually works here)
-    
-    ALGORITHM INSIGHTS (Shares Meta's Andromeda System 2024-2025):
-    • Uses same Andromeda AI system as Facebook - behavior-based matching, not just demographics
-    • Reels are HEAVILY prioritized - algorithm pushes short-form video over static posts
-    • Watch time and completion rate are primary signals for Reels
-    • Saves and Shares weight more heavily than Likes (signals genuine value)
-    • Algorithm tracks "dwell time" - how long someone looks at your post before scrolling
-    • Carousels get algorithmic boost because they increase time on content
-    • Original content prioritized over reposts/aggregated content
-    • Comments with meaningful replies (not just emoji) signal high engagement
-    • Stories engagement affects feed ranking - active story viewers see your feed posts more
-    • "Interested Not Interested" signals teach algorithm quickly - early engagement crucial
-    
-    COPY IMPLICATIONS:
-    • First slide/frame must STOP the scroll - you're competing with beautiful content
-    • Carousel copy should create "swipe momentum" - each slide promises value in the next
-    • Reels captions need strong text overlay hooks - many watch without sound
-    • Ask questions that prompt SAVES ("save this for later")
-    • Encourage shares ("tag someone who needs this")
-    • Use "link in bio" strategically - it actually converts on Instagram`,
+    "meta": `META (FACEBOOK + INSTAGRAM) - Covers both platforms with unified Andromeda algorithm.
+
+=== FACEBOOK SPECIFICS ===
+• Older demographic (25-65+), longer attention spans
+• Longer copy works (up to 500+ words for right audience)
+• Lead with relatable story or problem statement
+• First 125 characters crucial (shows before "See More")
+• Use line breaks and white space - walls of text don't convert
+• Question hooks perform well ("Ever noticed how...?")
+• Direct response copy works - be explicit about the offer
+
+=== INSTAGRAM SPECIFICS ===
+• Visual-first, aesthetic-obsessed audience
+• Keep primary text punchy (125 chars visible, then truncated)
+• Lifestyle and aspiration > features and specs
+• User-generated content style outperforms polished ads
+• Reels/Stories: ultra-short, punchy, action-oriented
+• Carousels: hook in first slide, value in middle, CTA at end
+• "Link in bio" CTAs actually convert here
+
+=== ANDROMEDA ALGORITHM (2024-2025 UPDATE) ===
+Meta replaced their entire ad system with "Andromeda" - an AI-powered delivery engine using 10,000x larger ML models than before.
+
+HOW ADS ARE RANKED:
+• Total Value = Bid Amount + Estimated Action Rate + Ad Quality
+• Algorithm PREDICTS likelihood each user will complete your objective (click, convert, engage)
+• High-quality ads beat high bids - you can pay LESS with better creative
+• Ads are mapped in high-dimensional mathematical space ("embeddings")
+• Matching is based on real-time BEHAVIOR patterns, not static demographics
+
+WHAT CHANGED:
+• Narrow targeting is DEAD - broad targeting now outperforms micro-targeting
+• Lookalike audiences are obsolete - Andromeda handles this internally
+• Need 50+ conversion events to exit "Learning Phase" (performance unstable before this)
+• Ads need 8-15 genuinely DIFFERENT concepts (not minor variations) to let algorithm find winners
+• Complex campaign structures hurt performance - simplify to 1 campaign, 1-2 ad sets
+
+SIGNALS THAT MATTER:
+• Video completion rate and watch time (heavily weighted)
+• "Authentic engagement" (meaningful comments) > vanity metrics (likes)
+• Saves and Shares signal genuine value - weight more than Likes
+• Dwell time - how long someone looks before scrolling
+• Reels format heavily prioritized - short-form video is king
+• Original content prioritized - algorithm penalizes recycled/repetitive content
+• Carousels get boost because they increase time on content
+
+COPY IMPLICATIONS FOR ALGORITHM:
+• Your hook must drive ENGAGEMENT (comments, shares) - algorithm rewards this with lower CPM
+• Longer watch time = higher quality score = cheaper delivery
+• Ask questions that prompt comments ("Anyone else feel this way?")
+• Create content worth SAVING ("save this for later")
+• Encourage shares ("tag someone who needs this")
+• Story-based copy that keeps them reading signals quality
+• First frame/slide must STOP the scroll - you're competing with billions of posts
+• Controversial/polarizing hooks get engagement but watch brand safety`,
     
     "tiktok": `TIKTOK - Fastest scroll speed, youngest audience, authenticity obsessed. Critical requirements:
     • You have 0.5-1 SECOND to hook them - pattern interrupt or die
@@ -410,9 +402,15 @@ function getPlatformContext(platform: string): string {
     • Create content worth REWATCHING - this is the ultimate algorithm signal
     • End with something memorable - peak-end rule + algorithm tracks how they felt at end`,
     
-    "other": "General Social Media (apply platform-agnostic best practices)"
+    "facebook": "meta", // Legacy redirect
+    "instagram": "meta" // Legacy redirect
   };
-  return contexts[platform] || contexts["other"];
+  
+  // Handle legacy platform values
+  if (platform === "facebook" || platform === "instagram") {
+    return contexts["meta"];
+  }
+  return contexts[platform] || contexts["meta"];
 }
 
 function getProductContext(productType: string): string {

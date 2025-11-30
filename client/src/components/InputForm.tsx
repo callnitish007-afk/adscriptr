@@ -74,8 +74,7 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
                 <SelectValue placeholder="Select platform" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="facebook">Meta / Facebook</SelectItem>
-                <SelectItem value="instagram">Instagram</SelectItem>
+                <SelectItem value="meta">Meta (Facebook / Instagram)</SelectItem>
                 <SelectItem value="tiktok">TikTok</SelectItem>
               </SelectContent>
             </Select>
