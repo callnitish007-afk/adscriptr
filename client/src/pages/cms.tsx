@@ -212,7 +212,7 @@ export default function CMS() {
                 <ArrowLeft className="h-4 w-4" />
               </Button>
             </Link>
-            <h1 className="font-display text-xl font-semibold">Blog CMS</h1>
+            <h1 className="font-display text-xl font-semibold">Blog</h1>
           </div>
           <Button onClick={openCreateDialog} data-testid="button-create-blog">
             <Plus className="h-4 w-4 mr-2" />
