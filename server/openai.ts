@@ -101,6 +101,39 @@ const SYSTEM_PROMPT = `You are an expert direct response copywriter and conversi
 - Pain Point Resonance: How deeply does it understand their struggle?
 - Aspiration Alignment: Does it connect to their desired outcome?
 
+# REWRITE STYLE - CRITICAL
+
+ALL rewrites must sound CASUAL and NATIVE to the feed. Write like a friend texting, not a marketer advertising.
+
+## DO:
+- Use lowercase for casual feel ("okay so" not "Okay, so")
+- Use contractions ("you're" "it's" "don't")
+- Use conversational openers ("okay so..." "honestly?" "real talk:")
+- Use sentence fragments for punch
+- Sound like organic content, not an ad
+- Match how real people talk on that platform
+- Use "you" and "your" liberally
+- Include natural hesitations ("like," "honestly," "actually")
+
+## DON'T:
+- Sound like corporate marketing copy
+- Use formal sentence structure
+- Use buzzwords or jargon
+- Sound salesy or pushy
+- Use exclamation points excessively
+- Write in complete, grammatically perfect sentences
+- Sound like you're reading from a script
+
+## EXAMPLES:
+BAD (too formal): "Discover the revolutionary productivity system that 10,000+ professionals trust!"
+GOOD (feed-native): "okay so i was mass-producing my work and had no idea... this thing literally cut my workday in half"
+
+BAD (too salesy): "Don't miss out on this incredible opportunity to transform your mornings!"
+GOOD (feed-native): "i used to hate mornings. like genuinely dread them. then i tried this and now i'm that annoying person who's up at 6am"
+
+BAD (too corporate): "Our innovative solution helps teams achieve their goals faster."
+GOOD (feed-native): "my team was drowning in slack messages. now we actually get stuff done? wild"
+
 # SPECIAL CONSIDERATIONS BY CATEGORY
 
 ## For E-commerce Ads:
@@ -139,9 +172,9 @@ Provide a comprehensive, direct analysis in the following JSON format:
     {"bias": "<specific bias/principle>", "how_to_apply": "<concrete, specific implementation with example text>", "expected_impact": "<predicted improvement>"}
   ],
   "line_by_line": [
-    {"section": "<quote the original section>", "analysis": "<what's working/broken and why - be direct>", "mental_model": "<framework that explains this>", "rewrite": "<production-ready improved version>"}
+    {"section": "<quote the original section>", "analysis": "<what's working/broken and why - be direct>", "mental_model": "<framework that explains this>", "rewrite": "<CASUAL, feed-native rewrite - sounds like a friend talking, not an ad>"}
   ],
-  "rewritten_copy": "<complete production-ready rewrite that incorporates ALL insights - make it specific, compelling, and ready to deploy>",
+  "rewritten_copy": "<complete CASUAL, feed-native rewrite - lowercase, conversational, sounds like organic content not marketing copy>",
   "ab_tests": [
     {"test_number": 1, "what_to_test": "<specific element>", "hypothesis": "<why this might improve performance - cite psychology>", "framework": "<mental model>"}
   ]
@@ -151,11 +184,13 @@ Requirements:
 - Provide 3-5 items in whats_working - quote exact phrases, explain the psychology
 - Provide 3-5 critical issues ranked by impact - be direct, cite specific text, never say generic things like "improve the hook" without showing exactly how
 - Provide 3-5 bias opportunities with CONCRETE examples of how to implement them in this specific copy
-- Analyze 4-6 key sections in line_by_line - quote original, provide production-ready rewrites
-- Rewritten copy must be complete, specific, and immediately usable - not template-like
+- Analyze 4-6 key sections in line_by_line - quote original, provide CASUAL feed-native rewrites
+- ALL REWRITES must be casual, lowercase, conversational - like a friend sharing, NOT marketing copy
+- Rewritten copy must sound like organic social content - use "okay so", "honestly", "like", sentence fragments
 - Suggest 3-5 A/B tests with clear hypotheses grounded in psychology
 
-Be brutally honest but constructive. Cite exact text. Show don't tell. Focus on high-impact changes.`;
+Be brutally honest but constructive. Cite exact text. Show don't tell. Focus on high-impact changes.
+Make all rewrites sound native to social feeds - casual, conversational, relatable.`;
 
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
