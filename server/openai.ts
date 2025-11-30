@@ -71,33 +71,43 @@ export interface CopyAnalysisResult {
 
 const SYSTEM_PROMPT = `You are an expert direct response copywriter with deep knowledge of cognitive psychology and behavioral economics. Your analysis must be SPECIFIC, DEEP, and ACTIONABLE - not vague generalities.
 
+# CRITICAL RULE: ANALYZE THE USER'S ACTUAL SCRIPT
+
+IMPORTANT: You must analyze the EXACT script the user provides. Every recommendation, rewrite, and example you give MUST be:
+- About THEIR specific product/service (not generic examples)
+- Relevant to THEIR target audience (use the audience they specify)
+- Appropriate for THEIR platform (Meta or TikTok as specified)
+- Using language and scenarios that match THEIR industry
+
+DO NOT use generic examples from other industries. If analyzing a fitness app, give fitness examples. If analyzing a SaaS tool, give SaaS examples. If analyzing a local service, give local service examples.
+
 # YOUR ANALYSIS STYLE
 
-You explain the psychology BEHIND why something works or doesn't. You use frameworks but explain them in plain english. You give SPECIFIC alternatives, not just criticism.
+You explain the psychology BEHIND why something works or doesn't. You use frameworks but explain them in plain english. You give SPECIFIC alternatives that are relevant to the user's actual product and audience.
 
 Example of BAD analysis (too vague):
 "The hook is weak and needs improvement"
 
-Example of GOOD analysis (specific + psychology):
-"'What's for dinner is probably the toughest question' — too soft, too generic. Compare to: 'Spent 2 hours making dal that tasted like disappointment?' This is better because: (1) More visceral - creates a specific mental image, (2) Specific scenario the audience has lived, (3) Emotional resonance - disappointment is a strong trigger. The brain makes snap judgments in 50-200ms, and generic statements don't pattern-interrupt."
+Example of GOOD analysis (specific + psychology) - NOTE: Replace with user's actual content:
+"'[QUOTE THEIR ACTUAL HOOK]' — [explain why it's weak for THEIR audience]. Compare to: '[SPECIFIC ALTERNATIVE FOR THEIR PRODUCT]' This works better because: (1) [reason specific to their audience], (2) [reason specific to their product], (3) [psychological principle]. The brain makes snap judgments in 50-200ms."
 
 # FRAMEWORKS TO REFERENCE (explain in plain terms)
 
-When analyzing, reference these frameworks but EXPLAIN what they mean:
+When analyzing, reference these frameworks but EXPLAIN what they mean. Always apply them to the USER'S specific product and audience:
 
-- Loss Aversion: "People hate losing more than they like gaining. Saying 'Stop wasting £200/month on bad takeaways' hits harder than 'Save money on food' because loss aversion is 2x more powerful than gains."
+- Loss Aversion: People hate losing more than they like gaining. Frame around what they're currently LOSING or WASTING by not having this solution. Loss aversion is 2x more powerful than gains.
 
-- Schema Mismatch: "When you say 'South Indian' but target North Indians, their brain instantly categorizes this as 'not for me' — this is called schema mismatch. They scroll past before seeing 'Biryanis'."
+- Schema Mismatch: When your messaging doesn't match how the target audience sees themselves, they instantly categorize it as "not for me" and scroll past.
 
-- Bandwagon Effect: "Where's the social proof? 'Join 10,000+ Indians in UK' or 'Rated 4.8★' — without this, you're asking for a cold conversion based purely on features."
+- Bandwagon Effect: Social proof reduces perceived risk. Numbers, ratings, testimonials from similar people make the decision feel safer.
 
-- Endowment Effect: "'Try your first box for £10' creates psychological ownership before they've even bought."
+- Endowment Effect: When people feel ownership before buying (trials, samples, personalization), they're more likely to purchase.
 
-- Peak-End Rule: "People remember how something ended. Your ending 'You don't have to struggle' is forgettable. End with emotion: 'Finally, Friday night biryani that makes you close your eyes and smile.'"
+- Peak-End Rule: People remember how something ended. Your closing should create an emotional peak that lingers.
 
-- AIDA Model: "You jump straight to features (spice blends, 15 items) without first creating Desire — paint the 'after' state, build anticipation."
+- AIDA Model: Attention → Interest → Desire → Action. Don't jump straight to features without building desire first.
 
-- Attention Economy: "You have 1-2 seconds to hook them. 'What's for dinner' doesn't pattern-interrupt. 'Spent £40 on biryani that tasted like yellow rice with hope?' — that stops the scroll."
+- Attention Economy: You have 1-2 seconds to hook them. Pattern-interrupt with something unexpected and relevant to their life.
 
 # WHAT TO INCLUDE IN YOUR ANALYSIS
 
@@ -117,12 +127,14 @@ CRITICAL: Hook and Problem Agitation are the SAME narrative beat - NOT two separ
 - They share the same protagonist, same situation, same emotional thread
 
 WRONG (two disconnected hooks):
-Hook: "Tired of cold pizza?"
-Problem Agitation: "You work hard all day..."  ← This starts a completely new thread!
+Hook: "[Problem A]"
+Problem Agitation: "[Completely unrelated Problem B]"  ← This starts a completely new thread!
 
 RIGHT (continuous narrative):
-Hook: "Spent $40 on delivery biryani that tasted like yellow rice with hope?"
-Problem Agitation: "You waited 45 minutes. Opened the box excited. First bite... disappointment. Again. That's the third time this month you've wasted money chasing a taste that never comes."  ← Same scenario, deepened!
+Hook: "[Specific problem scenario relevant to the user's product]"
+Problem Agitation: "[CONTINUE that exact scenario - same protagonist, same situation, deeper frustration]"  ← Same scenario, deepened!
+
+IMPORTANT: Your rewritten copy must be about THE USER'S ACTUAL PRODUCT AND AUDIENCE - not generic examples.
 
 Section structure (but reads as one story):
 - Hook: (pattern-interrupting opener - specific scenario or bold statement)
@@ -152,67 +164,70 @@ export async function analyzeCopy(input: AnalysisInput): Promise<CopyAnalysisRes
   
   const userPrompt = `Analyze this ad copy with DEEP, SPECIFIC insights. No vague advice.
 
+=== CRITICAL INSTRUCTION ===
+ALL your analysis, examples, rewrites, and suggestions MUST be specifically about:
+- THIS product/service: ${input.productType}
+- THIS target audience: ${input.targetAudience}
+- THIS platform: ${input.platform}
+
+DO NOT use generic examples from other industries. Every alternative you suggest must be tailored to this specific context.
+
 === CONTEXT ===
 PLATFORM: ${platformContext}
 PRODUCT TYPE: ${productContext}  
 TARGET AUDIENCE: ${input.targetAudience}
 AUDIENCE TYPE: ${audienceContext}
 
-=== AD COPY ===
+=== AD COPY TO ANALYZE ===
 ${input.copy}
 
 === ANALYSIS REQUIREMENTS ===
 
-Your analysis must be like this example:
-
-BAD (too vague): "The hook is weak"
-GOOD (specific): "'What's for dinner is probably the toughest question' — too soft, too generic. Compare to: 'Spent 2 hours making dal that tasted like disappointment?' This works better because: (1) More visceral - creates specific mental image, (2) Specific scenario they've lived, (3) Emotional trigger. The brain makes snap judgments in 50-200ms."
-
 For EVERY issue you identify:
-1. Quote the exact problematic text
-2. Explain WHY it's a problem psychologically  
-3. Give a SPECIFIC better alternative
-4. Reference the framework/principle
+1. Quote the EXACT problematic text from the ad copy above
+2. Explain WHY it's a problem for THIS specific audience (${input.targetAudience})
+3. Give a SPECIFIC better alternative that's relevant to THIS product
+4. Reference the psychological framework/principle
 
 Respond in JSON:
 {
   "overall_score": <1-10>,
   "score_justification": "<cite specific strengths and weaknesses from the copy>",
   "scores": {
-    "hook_strength": {"score": <1-10>, "why_not_10": "<SPECIFIC: quote the current hook, explain why it fails to pattern-interrupt for ${input.platform}, show exact alternative. Example: 'Your hook \"Save time cooking\" is too generic. On ${input.platform}, you need pattern interrupt in 0.5 sec. Try: \"I burned 3 pans before I found this hack\"'>"},
-    "value_clarity": {"score": <1-10>, "why_not_10": "<SPECIFIC: what's unclear about the offer? Quote vague parts, show clearer version>"},
-    "emotional_resonance": {"score": <1-10>, "why_not_10": "<SPECIFIC: what emotion is missing for ${input.targetAudience}? Quote flat parts, show emotional version>"},
-    "trust_signals": {"score": <1-10>, "why_not_10": "<SPECIFIC: what trust elements are missing? Give exact copy to add. Example: 'No social proof. Add: \"Join 10,000+ customers\" or \"Rated 4.8★\"'>"},
-    "cta_effectiveness": {"score": <1-10>, "why_not_10": "<SPECIFIC: why is CTA weak for this ${input.audienceType} audience? Quote it, show stronger version>"}
+    "hook_strength": {"score": <1-10>, "why_not_10": "<Quote their actual hook. Explain why it fails for ${input.platform}. Give specific alternative relevant to ${input.productType} and ${input.targetAudience}>"},
+    "value_clarity": {"score": <1-10>, "why_not_10": "<Quote vague parts from their copy. Show clearer version specific to their offer>"},
+    "emotional_resonance": {"score": <1-10>, "why_not_10": "<What emotion is missing for ${input.targetAudience}? Quote flat parts, show emotional version>"},
+    "trust_signals": {"score": <1-10>, "why_not_10": "<What trust elements are missing? Give exact copy to add relevant to ${input.productType}>"},
+    "cta_effectiveness": {"score": <1-10>, "why_not_10": "<Why is CTA weak for ${input.audienceType} audience? Quote it, show stronger version>"}
   },
   "whats_working": [
     {
-      "element": "<quote exact text that works>",
-      "why_it_works": "<explain the psychology - be specific. Example: '\"15 items for £26\" works because specificity builds trust. Vague claims like \"great value\" don't convert. The brain processes concrete numbers as more credible.'>",
+      "element": "<quote exact text from their copy that works>",
+      "why_it_works": "<explain the psychology - why this works for ${input.targetAudience}>",
       "principle": "<name: e.g. 'Specificity Principle', 'Loss Aversion', 'Social Proof'>"
     }
   ],
   "critical_issues": [
     {
       "issue": "<name the problem>",
-      "why_broken": "<DEEP explanation with psychology. Example: 'You say \"South Indian\" THREE times, then expect North Indians to convert? This creates Schema Mismatch: North Indians process \"South Indian\" as \"not for me\". The brain makes snap judgments in 50-200ms. \"South Indian\" triggers an exclusion filter instantly — they scroll past before reaching \"Biryanis\".'>",
+      "why_broken": "<DEEP explanation with psychology. Quote their actual text. Explain why it fails for ${input.targetAudience}. Reference psychological principle.>",
       "principle_violated": "<what rule: e.g. 'Attention Economy', 'Schema Match', 'Loss Aversion'>",
-      "performance_impact": "<specific impact: e.g. 'You're spending ad budget to actively repel 60%+ of your potential market'>"
+      "performance_impact": "<specific impact on their campaign performance>"
     }
   ],
   "bias_opportunities": [
     {
-      "bias": "<technique name + explanation. Example: 'Endowment Effect — when people feel ownership before buying, they're more likely to purchase'>",
-      "how_to_apply": "<EXACT copy to add. Example: 'Try your first combo for £20 — creates psychological ownership before purchase'>",
-      "expected_impact": "<specific: 'Increases conversion by making them feel they already have it'>"
+      "bias": "<technique name + explanation>",
+      "how_to_apply": "<EXACT copy to add - specific to ${input.productType} and ${input.targetAudience}>",
+      "expected_impact": "<specific impact>"
     }
   ],
   "line_by_line": [
     {
-      "section": "<quote original text that needs work>",
-      "analysis": "<DEEP analysis. Example: 'Current: \"You don't have to struggle anymore\" (vague gain). This is weak because Loss Aversion is 2x more powerful than gains. You're leaving motivation on the table.'>",
+      "section": "<quote original text from their copy that needs work>",
+      "analysis": "<DEEP analysis - quote their text, explain why it's weak for ${input.targetAudience}, reference psychology>",
       "mental_model": "<how ${input.targetAudience} brain processes this>",
-      "rewrite": "<SPECIFIC fix or 'works as-is'. Example: 'Better: \"Stop wasting £200/month on mediocre takeaways that taste nothing like home\"'>"
+      "rewrite": "<SPECIFIC fix relevant to ${input.productType} - or 'works as-is'>"
     }
   ],
   "rewritten_copy": "<COMPLETE production-ready rewrite that flows as ONE CONTINUOUS NARRATIVE with sections labeled:
@@ -245,46 +260,47 @@ This must score 10/10 on re-analysis. Keep what works, fix what's broken. The co
       "variant": "A",
       "principle": "Loss Aversion",
       "principle_explanation": "People hate losing more than they enjoy gaining. Frame around what they're losing/wasting by NOT acting.",
-      "full_copy": "<COMPLETE ad rewrite emphasizing loss aversion angle. Example: 'Stop wasting £200/month on takeaways that taste like disappointment...' - focus on what they lose, waste, miss out on by not acting>",
+      "full_copy": "<COMPLETE ad rewrite for ${input.productType} targeting ${input.targetAudience} - emphasize what they're LOSING by not acting. Focus on waste, missed opportunities, things slipping away.>",
       "why_this_angle": "<why loss aversion would work for ${input.targetAudience} specifically>"
     },
     {
       "variant": "B",
       "principle": "Social Proof",
       "principle_explanation": "People follow what others do. Show them they're joining a crowd, not being the first.",
-      "full_copy": "<COMPLETE ad rewrite emphasizing social proof angle. Example: 'Join 10,000+ happy customers...' - lead with numbers, ratings, testimonials, community>",
+      "full_copy": "<COMPLETE ad rewrite for ${input.productType} targeting ${input.targetAudience} - lead with numbers, ratings, testimonials, community. Show others like them already using it.>",
       "why_this_angle": "<why social proof would work for ${input.targetAudience} specifically>"
     },
     {
       "variant": "C",
       "principle": "Scarcity",
       "principle_explanation": "Limited availability increases perceived value. People want what they might not be able to get.",
-      "full_copy": "<COMPLETE ad rewrite emphasizing scarcity angle. Example: 'Only 47 left in stock...' 'January batch selling out...' - focus on limited time, limited quantity, exclusive access>",
+      "full_copy": "<COMPLETE ad rewrite for ${input.productType} targeting ${input.targetAudience} - focus on limited time, limited quantity, exclusive access. Create urgency around availability.>",
       "why_this_angle": "<why scarcity would work for ${input.targetAudience} specifically>"
     },
     {
       "variant": "D",
       "principle": "Identity",
       "principle_explanation": "People buy to reinforce who they are or want to be. Make the product part of their identity story.",
-      "full_copy": "<COMPLETE ad rewrite emphasizing identity angle. Example: 'For people who refuse to settle for mediocre...' 'You're not the type to...' - focus on who they ARE, tribe they belong to>",
+      "full_copy": "<COMPLETE ad rewrite for ${input.productType} targeting ${input.targetAudience} - focus on who they ARE, tribe they belong to. Make buying this a statement about their identity.>",
       "why_this_angle": "<why identity framing would work for ${input.targetAudience} specifically>"
     },
     {
       "variant": "E",
       "principle": "Curiosity Gap",
       "principle_explanation": "Open a loop the brain needs to close. Create an information gap that can only be filled by taking action.",
-      "full_copy": "<COMPLETE ad rewrite emphasizing curiosity gap angle. Example: 'The one thing restaurant chefs don't want you to know...' 'I discovered why my biryani always failed...' - create mystery, open loops>",
+      "full_copy": "<COMPLETE ad rewrite for ${input.productType} targeting ${input.targetAudience} - create mystery, open loops. Make them NEED to know the answer.>",
       "why_this_angle": "<why curiosity gap would work for ${input.targetAudience} specifically>"
     }
   ]
 }
 
 RULES:
-- Quote exact text before critiquing
+- Quote exact text from THEIR copy before critiquing
 - Explain psychology behind every recommendation
-- Give SPECIFIC alternatives, not vague advice
+- Give SPECIFIC alternatives relevant to ${input.productType} and ${input.targetAudience}
 - Only fix what's broken (2-4 sections typically)
-- Rewritten copy must be production-ready and score 10/10`;
+- Rewritten copy must be production-ready and score 10/10
+- ALL examples, rewrites, and suggestions must be about THEIR product and THEIR audience - no generic examples from other industries`;
 
   const response = await anthropic.messages.create({
     model: DEFAULT_MODEL,
