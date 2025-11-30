@@ -7,12 +7,21 @@ const openai = new OpenAI({
 export interface AnalysisInput {
   copy: string;
   platform: string;
+  productType: string;
   targetAudience: string;
+  campaignGoal: string;
 }
 
 export interface CopyAnalysisResult {
   overall_score: number;
   score_justification: string;
+  scores: {
+    hook_strength: number;
+    value_clarity: number;
+    emotional_resonance: number;
+    trust_signals: number;
+    cta_effectiveness: number;
+  };
   whats_working: {
     element: string;
     why_it_works: string;
@@ -179,16 +188,31 @@ Always respond with valid JSON matching the exact structure requested.`;
 
 export async function analyzeCopy(input: AnalysisInput): Promise<CopyAnalysisResult> {
   const platformContext = getPlatformContext(input.platform);
+  const productContext = getProductContext(input.productType);
+  const goalContext = getGoalContext(input.campaignGoal);
   
-  const userPrompt = `Analyze the following marketing ad copy for ${platformContext} targeting: ${input.targetAudience}
+  const userPrompt = `Analyze the following marketing ad copy.
+
+CONTEXT:
+- Platform: ${platformContext}
+- Product type: ${productContext}
+- Target audience: ${input.targetAudience}
+- Campaign goal: ${goalContext}
 
 AD COPY:
 ${input.copy}
 
 Provide a comprehensive, direct analysis in the following JSON format:
 {
-  "overall_score": <number 1-10>,
+  "overall_score": <number 1-10, can use decimals like 6.5>,
   "score_justification": "<direct, honest assessment - why this score? cite specific parts>",
+  "scores": {
+    "hook_strength": <number 1-10>,
+    "value_clarity": <number 1-10>,
+    "emotional_resonance": <number 1-10>,
+    "trust_signals": <number 1-10>,
+    "cta_effectiveness": <number 1-10>
+  },
   "whats_working": [
     {"element": "<quote the exact phrase>", "why_it_works": "<explain in plain english why this grabs people>", "principle": "<simple name for the trick being used>"}
   ],
@@ -208,6 +232,7 @@ Provide a comprehensive, direct analysis in the following JSON format:
 }
 
 Requirements:
+- Score each metric honestly from 1-10 based on the copy's actual performance in that area
 - Provide 3-5 items in whats_working - quote exact phrases, explain why it works in plain english
 - Provide 3-5 critical issues ranked by impact - be direct, cite specific text, explain the problem like you're talking to a friend
 - Provide 3-5 opportunities with CONCRETE examples - show the exact text they should add
@@ -248,12 +273,35 @@ Make all rewrites sound native to social feeds - casual, conversational, relatab
 
 function getPlatformContext(platform: string): string {
   const contexts: Record<string, string> = {
-    "facebook": "Facebook/Meta Ads (visual-first, scroll-stopping hooks critical, 125 char primary text limit for mobile)",
-    "google": "Google Ads (intent-based, keyword relevance, character limits, benefit-focused headlines)",
-    "tiktok": "TikTok Ads (native feel, trend-aware, fast hooks in first 1 second, younger audience)",
-    "landing-page": "Landing Page (longer form, objection handling, trust signals, clear CTA hierarchy)",
-    "email": "Email Marketing (subject line critical, personalization, mobile optimization, clear single CTA)",
-    "other": "Digital Marketing"
+    "facebook": "Facebook/Meta (visual-first, scroll-stopping hooks critical, 125 char primary text limit for mobile)",
+    "instagram": "Instagram (visual-first, aesthetic-driven, story/reel native feel, lifestyle focus)",
+    "tiktok": "TikTok (native feel, trend-aware, fast hooks in first 1 second, younger audience, raw authentic style)",
+    "other": "Social Media"
   };
   return contexts[platform] || contexts["other"];
+}
+
+function getProductContext(productType: string): string {
+  const contexts: Record<string, string> = {
+    "ecommerce": "E-commerce (physical product, shipping, trust signals, pricing psychology)",
+    "saas": "SaaS/Software (value prop clarity, ROI framing, risk reversal, free trial focus)",
+    "local-service": "Local Service (geographic relevance, urgency, easy booking, local social proof)",
+    "info-product": "Info Product/Course (transformation framing, credibility, outcome specificity)",
+    "b2b-service": "B2B Service (decision-maker focus, ROI, case studies, differentiation)",
+    "physical-location": "Physical Location (foot traffic, local appeal, atmosphere, convenience)",
+    "other": "General Product/Service"
+  };
+  return contexts[productType] || contexts["other"];
+}
+
+function getGoalContext(goal: string): string {
+  const contexts: Record<string, string> = {
+    "brand-awareness": "Brand Awareness (memorable, shareable, emotional connection)",
+    "lead-generation": "Lead Generation (low-friction signup, value exchange, trust building)",
+    "direct-sales": "Direct Sales (urgency, objection handling, clear pricing, strong CTA)",
+    "app-installs": "App Installs (benefit-focused, low commitment messaging, quick value)",
+    "traffic": "Traffic (curiosity-driven, click-worthy hooks, content preview)",
+    "other": "General Marketing"
+  };
+  return contexts[goal] || contexts["other"];
 }

@@ -16,7 +16,9 @@ import { Sparkles, Loader2 } from "lucide-react";
 export interface FormData {
   copy: string;
   platform: string;
+  productType: string;
   targetAudience: string;
+  campaignGoal: string;
 }
 
 interface InputFormProps {
@@ -27,30 +29,37 @@ interface InputFormProps {
 export default function InputForm({ onSubmit, isLoading = false }: InputFormProps) {
   const [copy, setCopy] = useState("");
   const [platform, setPlatform] = useState("");
+  const [productType, setProductType] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
+  const [campaignGoal, setCampaignGoal] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (copy && platform && targetAudience) {
-      onSubmit({ copy, platform, targetAudience });
+    if (copy && platform && productType && targetAudience && campaignGoal) {
+      onSubmit({ copy, platform, productType, targetAudience, campaignGoal });
     }
   };
 
-  const isValid = copy.trim().length > 0 && platform && targetAudience.trim().length > 0;
+  const isValid = 
+    copy.trim().length > 0 && 
+    platform && 
+    productType && 
+    targetAudience.trim().length > 0 && 
+    campaignGoal;
 
   return (
     <Card className="p-6 md:p-8">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
           <Label htmlFor="copy" className="text-sm font-medium">
-            Paste your ad copy
+            Ad Copy / Script
           </Label>
           <Textarea
             id="copy"
-            placeholder="Enter your ad copy, headline, body text, or landing page content here..."
+            placeholder="Paste your ad copy, headline, body text, or script here..."
             value={copy}
             onChange={(e) => setCopy(e.target.value)}
-            className="min-h-64 resize-none text-base"
+            className="min-h-48 resize-none text-base"
             data-testid="input-copy"
           />
         </div>
@@ -65,28 +74,64 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
                 <SelectValue placeholder="Select platform" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="facebook">Facebook / Meta</SelectItem>
-                <SelectItem value="google">Google Ads</SelectItem>
+                <SelectItem value="facebook">Meta / Facebook</SelectItem>
+                <SelectItem value="instagram">Instagram</SelectItem>
                 <SelectItem value="tiktok">TikTok</SelectItem>
-                <SelectItem value="landing-page">Landing Page</SelectItem>
-                <SelectItem value="email">Email</SelectItem>
-                <SelectItem value="other">Other</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="targetAudience" className="text-sm font-medium">
-              Target Audience
+            <Label htmlFor="productType" className="text-sm font-medium">
+              Product / Service Type
             </Label>
-            <Input
-              id="targetAudience"
-              placeholder="e.g., Small business owners aged 30-50"
-              value={targetAudience}
-              onChange={(e) => setTargetAudience(e.target.value)}
-              data-testid="input-target-audience"
-            />
+            <Select value={productType} onValueChange={setProductType}>
+              <SelectTrigger id="productType" data-testid="select-product-type">
+                <SelectValue placeholder="Select type" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ecommerce">E-commerce</SelectItem>
+                <SelectItem value="saas">SaaS / Software</SelectItem>
+                <SelectItem value="local-service">Local Service</SelectItem>
+                <SelectItem value="info-product">Info Product / Course</SelectItem>
+                <SelectItem value="b2b-service">B2B Service</SelectItem>
+                <SelectItem value="physical-location">Physical Location</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="targetAudience" className="text-sm font-medium">
+            Target Audience
+          </Label>
+          <Input
+            id="targetAudience"
+            placeholder="Describe your ideal customer (e.g., busy moms aged 25-40 who struggle with meal planning)"
+            value={targetAudience}
+            onChange={(e) => setTargetAudience(e.target.value)}
+            data-testid="input-target-audience"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor="campaignGoal" className="text-sm font-medium">
+            Campaign Goal
+          </Label>
+          <Select value={campaignGoal} onValueChange={setCampaignGoal}>
+            <SelectTrigger id="campaignGoal" data-testid="select-campaign-goal">
+              <SelectValue placeholder="Select goal" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="brand-awareness">Brand Awareness</SelectItem>
+              <SelectItem value="lead-generation">Lead Generation</SelectItem>
+              <SelectItem value="direct-sales">Direct Sales</SelectItem>
+              <SelectItem value="app-installs">App Installs</SelectItem>
+              <SelectItem value="traffic">Traffic</SelectItem>
+              <SelectItem value="other">Other</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
 
         <Button

@@ -7,8 +7,10 @@ import { z } from "zod";
 
 const analyzeSchema = z.object({
   copy: z.string().min(1, "Copy is required"),
-  platform: z.enum(["facebook", "google", "tiktok", "landing-page", "email", "other"]),
+  platform: z.enum(["facebook", "instagram", "tiktok"]),
+  productType: z.enum(["ecommerce", "saas", "local-service", "info-product", "b2b-service", "physical-location", "other"]),
   targetAudience: z.string().min(1, "Target audience description is required"),
+  campaignGoal: z.enum(["brand-awareness", "lead-generation", "direct-sales", "app-installs", "traffic", "other"]),
 });
 
 export async function registerRoutes(

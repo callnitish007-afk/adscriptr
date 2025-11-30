@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import InputForm, { FormData } from "@/components/InputForm";
-import ScoreCard from "@/components/ScoreCard";
+import VisualScoreCard from "@/components/VisualScoreCard";
 import WorkingCard from "@/components/WorkingCard";
 import IssuesCard from "@/components/IssuesCard";
 import BiasOpportunitiesCard from "@/components/BiasOpportunitiesCard";
@@ -19,6 +19,13 @@ import { useToast } from "@/hooks/use-toast";
 interface CopyAnalysisResult {
   overall_score: number;
   score_justification: string;
+  scores: {
+    hook_strength: number;
+    value_clarity: number;
+    emotional_resonance: number;
+    trust_signals: number;
+    cta_effectiveness: number;
+  };
   whats_working: {
     element: string;
     why_it_works: string;
@@ -98,6 +105,14 @@ export default function Home() {
   const showLoading = analyzeMutation.isPending;
   const showReport = !!analysisResult && !analyzeMutation.isPending;
 
+  const getScoreMetrics = (scores: CopyAnalysisResult["scores"]) => [
+    { label: "Hook Strength", score: scores.hook_strength },
+    { label: "Value Clarity", score: scores.value_clarity },
+    { label: "Emotional Resonance", score: scores.emotional_resonance },
+    { label: "Trust Signals", score: scores.trust_signals },
+    { label: "CTA Effectiveness", score: scores.cta_effectiveness },
+  ];
+
   return (
     <div className="min-h-screen bg-background">
       <Header 
@@ -114,7 +129,7 @@ export default function Home() {
                 Analyze Your Ad Copy
               </h1>
               <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-                Get psychology-backed insights to improve your CTR and conversion rates using cognitive biases and persuasion frameworks.
+                Get psychology-backed insights to improve your clicks and sales using proven persuasion techniques.
               </p>
             </div>
             <InputForm onSubmit={handleSubmit} isLoading={analyzeMutation.isPending} />
@@ -154,11 +169,11 @@ export default function Home() {
               </Button>
             </div>
 
-            <div className="max-w-md">
-              <ScoreCard 
-                title="Overall Score" 
-                score={analysisResult.overall_score * 10}
-                description={analysisResult.score_justification}
+            <div className="max-w-lg">
+              <VisualScoreCard 
+                overallScore={analysisResult.overall_score}
+                metrics={getScoreMetrics(analysisResult.scores)}
+                justification={analysisResult.score_justification}
               />
             </div>
 
