@@ -12,6 +12,7 @@ The application provides:
 - Alternative hook recommendations
 - Shot-by-shot production guidance
 - Pacing recommendations
+- Blog CMS for publishing marketing insights and copywriting tips
 
 ## User Preferences
 
@@ -82,6 +83,7 @@ Preferred communication style: Simple, everyday language.
 **Schema Design:**
 - `sessions` table: Stores session data (mandatory for Replit Auth)
 - `users` table: Stores user profiles with OAuth data (mandatory for Replit Auth)
+- `blogs` table: Stores blog posts with title, slug, excerpt, content, cover image, published status, and timestamps
 - Schema defined in `shared/schema.ts` for type sharing between client/server
 
 **Migration Strategy:**
