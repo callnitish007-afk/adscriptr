@@ -289,23 +289,126 @@ RULES:
 
 function getPlatformContext(platform: string): string {
   const contexts: Record<string, string> = {
-    "facebook": "Facebook/Meta (visual-first, scroll-stopping hooks critical, 125 char primary text limit for mobile)",
-    "instagram": "Instagram (visual-first, aesthetic-driven, story/reel native feel, lifestyle focus)",
-    "tiktok": "TikTok (native feel, trend-aware, fast hooks in first 1 second, younger audience, raw authentic style)",
-    "other": "Social Media"
+    "facebook": `FACEBOOK/META - Older demographic (25-65+), longer attention spans. Critical requirements:
+    • Longer copy works here (up to 500+ words for right audience)
+    • Lead with relatable story or problem statement
+    • First 125 characters are crucial (that's what shows before "See More")
+    • Use line breaks and white space - walls of text don't convert
+    • Social proof is HUGE (comments, shares, reviews matter)
+    • Direct response copy works well - be explicit about the offer
+    • Emojis can work but use sparingly (1-3 max, not every line)
+    • Question hooks perform well ("Ever noticed how...?")
+    • Address objections directly in the copy
+    • Strong CTA - Facebook users expect to be sold to`,
+    
+    "instagram": `INSTAGRAM - Visual-first, aesthetic-obsessed audience. Critical requirements:
+    • Copy is secondary to visual - but still critical for conversion
+    • Keep primary text punchy (125 chars visible, then truncated)
+    • Lifestyle and aspiration > features and specs
+    • User-generated content style outperforms polished ads
+    • Stories/Reels copy: ultra-short, punchy, action-oriented
+    • Hashtags can extend reach (use 3-5 relevant ones)
+    • Aesthetic consistency matters - copy tone should match visual vibe
+    • Influencer-style voice works ("obsessed with this", "game-changer")
+    • Carousel ads: hook in first slide, value in middle, CTA at end
+    • Bio link CTAs crucial ("Link in bio" actually works here)`,
+    
+    "tiktok": `TIKTOK - Fastest scroll speed, youngest audience, authenticity obsessed. Critical requirements:
+    • You have 0.5-1 SECOND to hook them - pattern interrupt or die
+    • Raw, unpolished style outperforms polished ads 10:1
+    • "Made you look" hooks: controversy, curiosity, shock, relatability
+    • Native format: speak like a creator, not a brand
+    • Trend-jacking works if done authentically (use trending sounds/formats)
+    • Text overlay hooks often outperform voiceover starts
+    • Pain point hooks work: "POV: you just wasted $200 on..."
+    • Self-aware humor about being an ad can work ("yes this is an ad but...")
+    • Fast pacing - new visual/info every 2-3 seconds minimum
+    • CTA must feel casual ("link in bio if you want it")
+    • Avoid corporate speak - it's the kiss of death here`,
+    
+    "other": "General Social Media (apply platform-agnostic best practices)"
   };
   return contexts[platform] || contexts["other"];
 }
 
 function getProductContext(productType: string): string {
   const contexts: Record<string, string> = {
-    "ecommerce": "E-commerce (physical product, shipping, trust signals, pricing psychology)",
-    "saas": "SaaS/Software (value prop clarity, ROI framing, risk reversal, free trial focus)",
-    "local-service": "Local Service (geographic relevance, urgency, easy booking, local social proof)",
-    "info-product": "Info Product/Course (transformation framing, credibility, outcome specificity)",
-    "b2b-service": "B2B Service (decision-maker focus, ROI, case studies, differentiation)",
-    "physical-location": "Physical Location (foot traffic, local appeal, atmosphere, convenience)",
-    "other": "General Product/Service"
+    "ecommerce": `E-COMMERCE (Physical Product) - Tangible goods, shipping, unboxing experience. Critical requirements:
+    • Lead with the TRANSFORMATION, not the product ("wake up refreshed" > "memory foam pillow")
+    • Price anchoring is crucial (compare to alternatives, break down per-use cost)
+    • Shipping/delivery info reduces friction ("free shipping", "arrives in 2 days")
+    • Trust signals mandatory: reviews count, star ratings, "10,000+ sold"
+    • High-quality visuals described in copy ("as seen in the video...")
+    • Risk reversal essential: money-back guarantee, easy returns
+    • Scarcity works: limited stock, selling fast, back in stock
+    • Bundle/value stacking increases AOV ("plus you'll get...")
+    • Unboxing/reveal hooks work well on social
+    • Address shipping objections directly for international`,
+    
+    "saas": `SAAS/SOFTWARE - Digital product, subscriptions, demos. Critical requirements:
+    • Lead with the OUTCOME, not features ("close deals 2x faster" > "AI-powered CRM")
+    • ROI framing is essential ("saves 10 hours/week" = "$X,XXX/year value")
+    • Free trial/freemium reduces risk - emphasize low commitment
+    • Before/after scenarios resonate (show the painful manual way vs. your solution)
+    • Integration mentions build trust ("works with tools you already use")
+    • Speed-to-value matters ("set up in 5 minutes", "see results today")
+    • Social proof from similar companies/roles ("trusted by 500+ agencies")
+    • Demo/walkthrough CTAs often outperform "sign up" for cold traffic
+    • Address the "another tool?" objection - show consolidation
+    • Specificity in outcomes ("cut meeting time by 47%", not "save time")`,
+    
+    "local-service": `LOCAL SERVICE - Geographic-specific, in-person delivery. Critical requirements:
+    • Location relevance FIRST ("London's #1 rated...", "serving [area] for 10 years")
+    • Urgency works well ("book today, we're filling up fast")
+    • Local social proof is gold (Google reviews, "your neighbors love us")
+    • Easy booking is crucial - reduce friction to schedule
+    • Before/after proof (especially visual services: cleaning, landscaping, beauty)
+    • Trust & safety signals matter (licensed, insured, background-checked)
+    • Response time as differentiator ("we respond in 2 hours, not 2 days")
+    • Seasonal/timely hooks ("spring cleaning special", "before the holidays")
+    • Mobile-friendly is crucial - they're searching on phones
+    • "Near me" language and local landmarks build relevance`,
+    
+    "info-product": `INFO PRODUCT/COURSE - Knowledge products, coaching, education. Critical requirements:
+    • TRANSFORMATION is everything ("from confused beginner to confident expert")
+    • Credibility of creator is make-or-break (results, credentials, story)
+    • Specific outcomes beat vague promises ("land your first $5K client" > "grow your business")
+    • Social proof from students with SPECIFIC results, not just testimonials
+    • Curriculum/module breakdown shows value depth
+    • Bonuses and value stacking increase perceived value massively
+    • Urgency: cohort-based, doors closing, price increasing
+    • Address the "I can find this free on YouTube" objection
+    • Before/after student transformations are powerful
+    • Community/access to creator adds premium value
+    • Money-back guarantee essential for higher price points`,
+    
+    "b2b-service": `B2B SERVICE - Business clients, longer sales cycles, multiple stakeholders. Critical requirements:
+    • Speak to the DECISION MAKER's pain (CEO cares about different things than CMO)
+    • ROI and business outcomes trump features ("increased pipeline by 340%")
+    • Case studies from similar companies are extremely powerful
+    • Risk reduction is huge (pilot programs, performance guarantees)
+    • Professional credibility: client logos, certifications, years in business
+    • Address the "selling this internally" problem - give them ammunition
+    • Longer consideration = more touchpoints needed (webinar, case study, demo)
+    • Differentiation from competitors must be crystal clear
+    • Time-to-value matters ("see results in 30 days, not 6 months")
+    • Industry-specific language shows you understand their world
+    • Multiple CTAs for different commitment levels (call vs. download vs. demo)`,
+    
+    "physical-location": `PHYSICAL LOCATION - Foot traffic, in-store experience, local presence. Critical requirements:
+    • Location/convenience is primary ("5 min from [landmark]", "free parking")
+    • Atmosphere and experience matter ("cozy cafe vibes", "Instagram-worthy")
+    • Visual proof of the space/experience is crucial
+    • Limited-time offers drive immediate visits ("this weekend only")
+    • Google/Yelp reviews and ratings are gold - reference them
+    • Hours of operation and ease of visit reduce friction
+    • "Bring a friend" and social experiences increase foot traffic
+    • Seasonal and event tie-ins work ("date night special", "game day menu")
+    • Staff/service quality as differentiator ("our baristas train for 6 months")
+    • First-visit incentives drive trial ("first coffee on us")
+    • Mobile-optimized directions/booking essential`,
+    
+    "other": "General Product/Service (apply versatile copywriting principles)"
   };
   return contexts[productType] || contexts["other"];
 }
