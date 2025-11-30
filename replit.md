@@ -64,7 +64,7 @@ Preferred communication style: Simple, everyday language.
 - Structured error handling with appropriate HTTP status codes
 
 **AI Integration:**
-- OpenAI API for ad script analysis
+- Anthropic Claude API (claude-sonnet-4-20250514) for ad script analysis
 - Structured JSON responses with comprehensive analysis data
 - System prompt designed for cognitive psychology-based evaluation
 - Analysis includes: scores, biases, mental models, improvements, hooks, shot lists, pacing
@@ -116,8 +116,8 @@ Preferred communication style: Simple, everyday language.
 - Required environment variables: `ISSUER_URL`, `REPL_ID`, `SESSION_SECRET`
 
 ### AI/ML Services
-- **OpenAI API**: GPT-based ad script analysis
-- Required environment variable: `OPENAI_API_KEY`
+- **Anthropic Claude API**: Claude-based ad script analysis (claude-sonnet-4-20250514)
+- Required environment variable: `ANTHROPIC_API_KEY`
 - Structured prompts for psychology-backed evaluations
 
 ### Database
