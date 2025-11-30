@@ -320,7 +320,27 @@ function getPlatformContext(platform: string): string {
     • Emojis can work but use sparingly (1-3 max, not every line)
     • Question hooks perform well ("Ever noticed how...?")
     • Address objections directly in the copy
-    • Strong CTA - Facebook users expect to be sold to`,
+    • Strong CTA - Facebook users expect to be sold to
+    
+    ALGORITHM INSIGHTS (Andromeda Update 2024-2025):
+    • Meta replaced old ad system with "Andromeda" - AI-powered delivery using 10,000x larger ML models
+    • Ad ranking = Bid Amount + Estimated Action Rate + Ad Quality (not just highest bidder!)
+    • Algorithm PREDICTS likelihood user will complete your objective (click, convert, engage)
+    • Narrow targeting is DEAD - broad targeting now outperforms micro-targeting
+    • Need 50+ conversion events to exit "Learning Phase" - before that, performance is unstable
+    • Ads need 8-15 genuinely DIFFERENT concepts (not minor variations) to let algorithm find winners
+    • Video completion rate and watch time are heavily weighted signals
+    • "Authentic engagement" (meaningful comments) ranks higher than vanity metrics (likes)
+    • Algorithm penalizes repetitive/recycled content - originality matters
+    • Reels format now auto-applied to all video - short-form video prioritized
+    • Algorithm maps users, contexts, and ads in high-dimensional space - matches based on BEHAVIOR patterns, not just demographics
+    
+    COPY IMPLICATIONS:
+    • Your hook must drive ENGAGEMENT (comments, shares) - algorithm rewards this with lower CPM
+    • Longer watch time = higher quality score = cheaper delivery
+    • Ask questions that prompt comments ("Anyone else feel this way?")
+    • Controversial/polarizing hooks get engagement but watch brand safety
+    • Story-based copy that keeps them reading signals quality to algorithm`,
     
     "instagram": `INSTAGRAM - Visual-first, aesthetic-obsessed audience. Critical requirements:
     • Copy is secondary to visual - but still critical for conversion
@@ -332,7 +352,27 @@ function getPlatformContext(platform: string): string {
     • Aesthetic consistency matters - copy tone should match visual vibe
     • Influencer-style voice works ("obsessed with this", "game-changer")
     • Carousel ads: hook in first slide, value in middle, CTA at end
-    • Bio link CTAs crucial ("Link in bio" actually works here)`,
+    • Bio link CTAs crucial ("Link in bio" actually works here)
+    
+    ALGORITHM INSIGHTS (Shares Meta's Andromeda System 2024-2025):
+    • Uses same Andromeda AI system as Facebook - behavior-based matching, not just demographics
+    • Reels are HEAVILY prioritized - algorithm pushes short-form video over static posts
+    • Watch time and completion rate are primary signals for Reels
+    • Saves and Shares weight more heavily than Likes (signals genuine value)
+    • Algorithm tracks "dwell time" - how long someone looks at your post before scrolling
+    • Carousels get algorithmic boost because they increase time on content
+    • Original content prioritized over reposts/aggregated content
+    • Comments with meaningful replies (not just emoji) signal high engagement
+    • Stories engagement affects feed ranking - active story viewers see your feed posts more
+    • "Interested Not Interested" signals teach algorithm quickly - early engagement crucial
+    
+    COPY IMPLICATIONS:
+    • First slide/frame must STOP the scroll - you're competing with beautiful content
+    • Carousel copy should create "swipe momentum" - each slide promises value in the next
+    • Reels captions need strong text overlay hooks - many watch without sound
+    • Ask questions that prompt SAVES ("save this for later")
+    • Encourage shares ("tag someone who needs this")
+    • Use "link in bio" strategically - it actually converts on Instagram`,
     
     "tiktok": `TIKTOK - Fastest scroll speed, youngest audience, authenticity obsessed. Critical requirements:
     • You have 0.5-1 SECOND to hook them - pattern interrupt or die
@@ -345,7 +385,30 @@ function getPlatformContext(platform: string): string {
     • Self-aware humor about being an ad can work ("yes this is an ad but...")
     • Fast pacing - new visual/info every 2-3 seconds minimum
     • CTA must feel casual ("link in bio if you want it")
-    • Avoid corporate speak - it's the kiss of death here`,
+    • Avoid corporate speak - it's the kiss of death here
+    
+    ALGORITHM INSIGHTS (2024-2025):
+    • VIDEO COMPLETION RATE is the #1 ranking signal - getting them to watch to the END is everything
+    • REWATCHES are even MORE powerful than completion - indicates highly engaging content
+    • First 3 seconds determine if users continue watching - hook is literally make-or-break
+    • Algorithm uses auction system: Bid + Ad Quality + Relevance (quality ads beat high bids)
+    • Ads that blend naturally with organic content get HIGHER quality scores = cheaper delivery
+    • TikTok "reads" captions and on-screen text for targeting - keywords matter
+    • Trending sounds give initial algorithm boost - leverage them when authentic
+    • Longer videos (30+ sec) are now PRIORITIZED if completion rate stays high
+    • Algorithm detects AI-generated/spammy content and deprioritizes it
+    • Content gets tested in small batches first - if engagement is high, it scales
+    • Follower count DOESN'T matter - new creators have equal shot at virality
+    • Community-based distribution (#BookTok, #FitTok) - speaking to niches helps targeting
+    
+    COPY IMPLICATIONS:
+    • Your hook must be so compelling they CAN'T scroll - completion rate is everything
+    • Structure content to create "open loops" that make them NEED to watch till end
+    • Pacing must prevent drop-off - new info/visual every 2-3 seconds
+    • Native, raw style signals "not an ad" to algorithm = better quality score
+    • Use text overlays with keywords - algorithm reads them for targeting
+    • Create content worth REWATCHING - this is the ultimate algorithm signal
+    • End with something memorable - peak-end rule + algorithm tracks how they felt at end`,
     
     "other": "General Social Media (apply platform-agnostic best practices)"
   };
