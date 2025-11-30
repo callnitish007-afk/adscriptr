@@ -9,7 +9,7 @@ export interface AnalysisInput {
   platform: string;
   productType: string;
   targetAudience: string;
-  campaignGoal: string;
+  audienceType: string;
 }
 
 interface ScoreWithExplanation {
@@ -129,7 +129,7 @@ Always respond with valid JSON matching the exact structure requested.`;
 export async function analyzeCopy(input: AnalysisInput): Promise<CopyAnalysisResult> {
   const platformContext = getPlatformContext(input.platform);
   const productContext = getProductContext(input.productType);
-  const goalContext = getGoalContext(input.campaignGoal);
+  const audienceContext = getAudienceTypeContext(input.audienceType);
   
   const userPrompt = `Analyze this ad copy with DEEP, SPECIFIC insights. No vague advice.
 
@@ -137,7 +137,7 @@ export async function analyzeCopy(input: AnalysisInput): Promise<CopyAnalysisRes
 PLATFORM: ${platformContext}
 PRODUCT TYPE: ${productContext}  
 TARGET AUDIENCE: ${input.targetAudience}
-CAMPAIGN GOAL: ${goalContext}
+AUDIENCE TYPE: ${audienceContext}
 
 === AD COPY ===
 ${input.copy}
@@ -164,7 +164,7 @@ Respond in JSON:
     "value_clarity": {"score": <1-10>, "why_not_10": "<SPECIFIC: what's unclear about the offer? Quote vague parts, show clearer version>"},
     "emotional_resonance": {"score": <1-10>, "why_not_10": "<SPECIFIC: what emotion is missing for ${input.targetAudience}? Quote flat parts, show emotional version>"},
     "trust_signals": {"score": <1-10>, "why_not_10": "<SPECIFIC: what trust elements are missing? Give exact copy to add. Example: 'No social proof. Add: \"Join 10,000+ customers\" or \"Rated 4.8★\"'>"},
-    "cta_effectiveness": {"score": <1-10>, "why_not_10": "<SPECIFIC: why is CTA weak for ${input.campaignGoal}? Quote it, show stronger version>"}
+    "cta_effectiveness": {"score": <1-10>, "why_not_10": "<SPECIFIC: why is CTA weak for this ${input.audienceType} audience? Quote it, show stronger version>"}
   },
   "whats_working": [
     {
@@ -310,14 +310,34 @@ function getProductContext(productType: string): string {
   return contexts[productType] || contexts["other"];
 }
 
-function getGoalContext(goal: string): string {
+function getAudienceTypeContext(audienceType: string): string {
   const contexts: Record<string, string> = {
-    "brand-awareness": "Brand Awareness (memorable, shareable, emotional connection)",
-    "lead-generation": "Lead Generation (low-friction signup, value exchange, trust building)",
-    "direct-sales": "Direct Sales (urgency, objection handling, clear pricing, strong CTA)",
-    "app-installs": "App Installs (benefit-focused, low commitment messaging, quick value)",
-    "traffic": "Traffic (curiosity-driven, click-worthy hooks, content preview)",
-    "other": "General Marketing"
+    "cold": `COLD AUDIENCE - They don't know you yet. Critical requirements:
+    • Lead with pattern-interrupt hook (they have no reason to stop scrolling)
+    • Focus on problem awareness first, NOT your solution
+    • Heavy social proof needed (they don't trust you yet)
+    • Avoid jargon or assumed knowledge about your product
+    • Longer education phase before asking for action
+    • Lower commitment CTA (learn more, watch video, see how)
+    • Must create curiosity and relevance in first 1-2 seconds`,
+    
+    "warm": `WARM AUDIENCE - They know you but haven't bought. Critical requirements:
+    • Reference familiarity ("you've seen us before" or content they engaged with)
+    • Focus on overcoming objections (why haven't they bought yet?)
+    • Testimonials from people like them are powerful
+    • Address specific doubts: price, time, effort, results
+    • Can be more direct about product benefits
+    • Medium commitment CTA (try it, start free trial, see pricing)
+    • Remind them of the problem they're still facing`,
+    
+    "retargeting": `RETARGETING AUDIENCE - They visited/engaged but didn't convert. Critical requirements:
+    • Acknowledge they were interested ("still thinking about it?")
+    • Create urgency (the problem hasn't gone away)
+    • Offer incentive if possible (limited discount, bonus)
+    • Address the #1 objection that stopped them
+    • Use scarcity/urgency psychology (last chance, price going up)
+    • Direct CTA (buy now, complete your order, claim offer)
+    • Shorter copy - they already know what you offer`
   };
-  return contexts[goal] || contexts["other"];
+  return contexts[audienceType] || contexts["cold"];
 }

@@ -18,7 +18,7 @@ export interface FormData {
   platform: string;
   productType: string;
   targetAudience: string;
-  campaignGoal: string;
+  audienceType: string;
 }
 
 interface InputFormProps {
@@ -31,12 +31,12 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
   const [platform, setPlatform] = useState("");
   const [productType, setProductType] = useState("");
   const [targetAudience, setTargetAudience] = useState("");
-  const [campaignGoal, setCampaignGoal] = useState("");
+  const [audienceType, setAudienceType] = useState("");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (copy && platform && productType && targetAudience && campaignGoal) {
-      onSubmit({ copy, platform, productType, targetAudience, campaignGoal });
+    if (copy && platform && productType && targetAudience && audienceType) {
+      onSubmit({ copy, platform, productType, targetAudience, audienceType });
     }
   };
 
@@ -45,7 +45,7 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
     platform && 
     productType && 
     targetAudience.trim().length > 0 && 
-    campaignGoal;
+    audienceType;
 
   return (
     <Card className="p-6 md:p-8">
@@ -116,20 +116,17 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="campaignGoal" className="text-sm font-medium">
-            Campaign Goal
+          <Label htmlFor="audienceType" className="text-sm font-medium">
+            Audience Type
           </Label>
-          <Select value={campaignGoal} onValueChange={setCampaignGoal}>
-            <SelectTrigger id="campaignGoal" data-testid="select-campaign-goal">
-              <SelectValue placeholder="Select goal" />
+          <Select value={audienceType} onValueChange={setAudienceType}>
+            <SelectTrigger id="audienceType" data-testid="select-audience-type">
+              <SelectValue placeholder="Select audience type" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="brand-awareness">Brand Awareness</SelectItem>
-              <SelectItem value="lead-generation">Lead Generation</SelectItem>
-              <SelectItem value="direct-sales">Direct Sales</SelectItem>
-              <SelectItem value="app-installs">App Installs</SelectItem>
-              <SelectItem value="traffic">Traffic</SelectItem>
-              <SelectItem value="other">Other</SelectItem>
+              <SelectItem value="cold">Cold Audience</SelectItem>
+              <SelectItem value="warm">Warm Audience</SelectItem>
+              <SelectItem value="retargeting">Retargeting Audience</SelectItem>
             </SelectContent>
           </Select>
         </div>

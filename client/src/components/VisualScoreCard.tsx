@@ -57,7 +57,8 @@ function renderProgressBar(score: number, maxScore: number = 10) {
   );
 }
 
-function isPerfect(explanation: string): boolean {
+function isPerfect(explanation: string | undefined): boolean {
+  if (!explanation) return false;
   const lower = explanation.toLowerCase();
   return lower === "perfect" || lower.includes("perfect") || lower === "n/a";
 }
