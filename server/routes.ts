@@ -7,7 +7,7 @@ import { z } from "zod";
 
 const analyzeSchema = z.object({
   copy: z.string().min(1, "Copy is required"),
-  platform: z.enum(["facebook", "instagram", "tiktok"]),
+  platform: z.enum(["meta", "tiktok"]),
   productType: z.enum(["ecommerce", "saas", "local-service", "info-product", "b2b-service", "physical-location", "other"]),
   targetAudience: z.string().min(1, "Target audience description is required"),
   audienceType: z.enum(["cold", "warm", "retargeting"]),
