@@ -12,7 +12,6 @@ import MultiVariantCard from "@/components/MultiVariantCard";
 import LoadingState from "@/components/LoadingState";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -71,7 +70,6 @@ interface CopyAnalysisResult {
 }
 
 export default function Home() {
-  const { user } = useAuth();
   const { toast } = useToast();
   const [analysisResult, setAnalysisResult] = useState<CopyAnalysisResult | null>(null);
   const [lastFormData, setLastFormData] = useState<FormData | null>(null);
@@ -131,7 +129,6 @@ export default function Home() {
       <Header 
         showNewAnalysisButton={showReport} 
         onNewAnalysis={handleNewAnalysis}
-        user={user}
       />
       
       <main className="container mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12">
