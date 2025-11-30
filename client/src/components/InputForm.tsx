@@ -130,38 +130,40 @@ export default function InputForm({ onSubmit, isLoading = false }: InputFormProp
           </Select>
         </div>
 
-        <Button
-          type="submit"
-          size="lg"
-          disabled={!isValid || isLoading}
-          className="w-full md:w-auto px-8"
-          data-testid="button-analyze"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Analyzing...
-            </>
-          ) : (
-            <>
-              <Sparkles className="mr-2 h-4 w-4" />
-              Analyze Copy
-            </>
-          )}
-        </Button>
+        <div className="flex flex-col items-center gap-3">
+          <Button
+            type="submit"
+            size="lg"
+            disabled={!isValid || isLoading}
+            className="px-8"
+            data-testid="button-analyze"
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                Analyzing...
+              </>
+            ) : (
+              <>
+                <Sparkles className="mr-2 h-4 w-4" />
+                Analyze Copy
+              </>
+            )}
+          </Button>
 
-        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground pt-2">
-          <div className="flex items-center gap-1.5">
-            <span className="text-primary font-semibold">✓</span>
-            <span>Free</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-primary font-semibold">✓</span>
-            <span>No signup</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="text-primary font-semibold">✓</span>
-            <span>Instant</span>
+          <div className="flex flex-wrap gap-4 justify-center text-sm text-muted-foreground">
+            <div className="flex items-center gap-1.5">
+              <span className="text-primary font-semibold">✓</span>
+              <span>Free</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-primary font-semibold">✓</span>
+              <span>No signup</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-primary font-semibold">✓</span>
+              <span>Instant</span>
+            </div>
           </div>
         </div>
       </form>
