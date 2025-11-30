@@ -77,8 +77,11 @@ export async function registerRoutes(
       }
       const blog = await storage.createBlog(validation.data);
       res.status(201).json(blog);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating blog:", error);
+      if (error.code === '23505') {
+        return res.status(400).json({ message: "A blog with this slug already exists" });
+      }
       res.status(500).json({ message: "Failed to create blog" });
     }
   });
@@ -89,13 +92,24 @@ export async function registerRoutes(
       if (isNaN(id)) {
         return res.status(400).json({ message: "Invalid blog ID" });
       }
-      const blog = await storage.updateBlog(id, req.body);
+      const updateSchema = insertBlogSchema.partial();
+      const validation = updateSchema.safeParse(req.body);
+      if (!validation.success) {
+        return res.status(400).json({ 
+          message: "Invalid request",
+          errors: validation.error.flatten().fieldErrors 
+        });
+      }
+      const blog = await storage.updateBlog(id, validation.data);
       if (!blog) {
         return res.status(404).json({ message: "Blog not found" });
       }
       res.json(blog);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error updating blog:", error);
+      if (error.code === '23505') {
+        return res.status(400).json({ message: "A blog with this slug already exists" });
+      }
       res.status(500).json({ message: "Failed to update blog" });
     }
   });
