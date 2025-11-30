@@ -11,6 +11,7 @@ import PacingCard from "@/components/PacingCard";
 import LoadingState from "@/components/LoadingState";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, RefreshCw } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 interface AnalysisResult {
   hook_score: number;
@@ -88,6 +89,7 @@ Ideal runtime: 30-45 seconds for cold audience, 45-60 seconds for warm audience 
 type ViewState = "input" | "loading" | "report";
 
 export default function Home() {
+  const { user } = useAuth();
   const [viewState, setViewState] = useState<ViewState>("input");
   const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
 
@@ -111,7 +113,8 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Header 
         showNewAnalysisButton={viewState === "report"} 
-        onNewAnalysis={handleNewAnalysis} 
+        onNewAnalysis={handleNewAnalysis}
+        user={user}
       />
       
       <main className="container mx-auto px-4 md:px-6 lg:px-8 py-8 md:py-12">
