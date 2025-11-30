@@ -1,8 +1,12 @@
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+// Using Claude claude-sonnet-4-20250514 - the latest Anthropic model
+// This replaces OpenAI GPT-4o for ad copy analysis
+const anthropic = new Anthropic({
+  apiKey: process.env.ANTHROPIC_API_KEY,
 });
+
+const DEFAULT_MODEL = "claude-sonnet-4-20250514";
 
 export interface AnalysisInput {
   copy: string;
@@ -282,28 +286,32 @@ RULES:
 - Only fix what's broken (2-4 sections typically)
 - Rewritten copy must be production-ready and score 10/10`;
 
-  const response = await openai.chat.completions.create({
-    model: "gpt-4o",
+  const response = await anthropic.messages.create({
+    model: DEFAULT_MODEL,
+    system: SYSTEM_PROMPT,
     messages: [
-      { role: "system", content: SYSTEM_PROMPT },
       { role: "user", content: userPrompt }
     ],
-    response_format: { type: "json_object" },
-    temperature: 0.7,
     max_tokens: 8000,
   });
 
-  const content = response.choices[0]?.message?.content;
+  const contentBlock = response.content[0];
   
-  if (!content) {
-    throw new Error("No response from OpenAI");
+  if (!contentBlock || contentBlock.type !== "text") {
+    throw new Error("No response from Claude");
   }
+  
+  const content = contentBlock.text;
 
   try {
-    const result = JSON.parse(content) as CopyAnalysisResult;
+    const jsonMatch = content.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error("No JSON found in response");
+    }
+    const result = JSON.parse(jsonMatch[0]) as CopyAnalysisResult;
     return result;
   } catch (error) {
-    console.error("Failed to parse OpenAI response:", content);
+    console.error("Failed to parse Claude response:", content);
     throw new Error("Failed to parse analysis results");
   }
 }
