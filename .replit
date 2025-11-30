@@ -15,7 +15,11 @@ localPort = 5000
 externalPort = 80
 
 [[ports]]
-localPort = 43085
+localPort = 35221
+externalPort = 3001
+
+[[ports]]
+localPort = 37281
 externalPort = 3000
 
 [env]
