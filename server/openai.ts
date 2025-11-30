@@ -12,15 +12,20 @@ export interface AnalysisInput {
   campaignGoal: string;
 }
 
+interface ScoreWithExplanation {
+  score: number;
+  why_not_10: string;
+}
+
 export interface CopyAnalysisResult {
   overall_score: number;
   score_justification: string;
   scores: {
-    hook_strength: number;
-    value_clarity: number;
-    emotional_resonance: number;
-    trust_signals: number;
-    cta_effectiveness: number;
+    hook_strength: ScoreWithExplanation;
+    value_clarity: ScoreWithExplanation;
+    emotional_resonance: ScoreWithExplanation;
+    trust_signals: ScoreWithExplanation;
+    cta_effectiveness: ScoreWithExplanation;
   };
   whats_working: {
     element: string;
@@ -205,11 +210,11 @@ Respond in this exact JSON format:
   "overall_score": <number 1-10, decimals okay>,
   "score_justification": "<why this score FOR THIS SPECIFIC CONTEXT - reference their platform, product, audience, goal>",
   "scores": {
-    "hook_strength": <1-10, judged by ${input.platform} standards>,
-    "value_clarity": <1-10, for ${input.productType} specifically>,
-    "emotional_resonance": <1-10, for the ${input.targetAudience} audience>,
-    "trust_signals": <1-10, what ${input.targetAudience} would need to trust this>,
-    "cta_effectiveness": <1-10, for ${input.campaignGoal} goal>
+    "hook_strength": {"score": <1-10>, "why_not_10": "<if not 10, explain what's missing and how to fix it for ${input.platform}. If 10, say 'Perfect'>"},
+    "value_clarity": {"score": <1-10>, "why_not_10": "<if not 10, explain what's unclear and how to fix it for ${input.productType}. If 10, say 'Perfect'>"},
+    "emotional_resonance": {"score": <1-10>, "why_not_10": "<if not 10, explain what's missing emotionally for ${input.targetAudience}. If 10, say 'Perfect'>"},
+    "trust_signals": {"score": <1-10>, "why_not_10": "<if not 10, explain what trust elements are missing. If 10, say 'Perfect'>"},
+    "cta_effectiveness": {"score": <1-10>, "why_not_10": "<if not 10, explain why CTA is weak for ${input.campaignGoal} goal. If 10, say 'Perfect'>"}
   },
   "whats_working": [
     {"element": "<quote exact text>", "why_it_works": "<why THIS works for THIS audience on THIS platform>", "principle": "<name the technique>"}

@@ -1,9 +1,10 @@
 import { Card } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
+import { Check, AlertCircle } from "lucide-react";
 
 interface ScoreMetric {
   label: string;
   score: number;
+  explanation: string;
   maxScore?: number;
 }
 
@@ -14,40 +15,51 @@ interface VisualScoreCardProps {
 }
 
 function getScoreColor(score: number): string {
-  if (score >= 8) return "text-green-500";
-  if (score >= 6) return "text-yellow-500";
-  if (score >= 4) return "text-orange-500";
+  if (score >= 9) return "text-green-500";
+  if (score >= 7) return "text-yellow-500";
+  if (score >= 5) return "text-orange-500";
   return "text-red-500";
 }
 
 function getProgressColor(score: number): string {
-  if (score >= 8) return "bg-green-500";
-  if (score >= 6) return "bg-yellow-500";
-  if (score >= 4) return "bg-orange-500";
+  if (score >= 9) return "bg-green-500";
+  if (score >= 7) return "bg-yellow-500";
+  if (score >= 5) return "bg-orange-500";
   return "bg-red-500";
 }
 
+function getBgColor(score: number): string {
+  if (score >= 9) return "bg-green-500/5 border-green-500/20";
+  if (score >= 7) return "bg-yellow-500/5 border-yellow-500/20";
+  if (score >= 5) return "bg-orange-500/5 border-orange-500/20";
+  return "bg-red-500/5 border-red-500/20";
+}
+
 function renderProgressBar(score: number, maxScore: number = 10) {
-  const percentage = (score / maxScore) * 100;
   const filledBlocks = Math.round(score);
   const emptyBlocks = maxScore - filledBlocks;
   
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-0.5">
       {Array.from({ length: filledBlocks }).map((_, i) => (
         <div 
           key={`filled-${i}`} 
-          className={`h-3 w-3 rounded-sm ${getProgressColor(score)}`}
+          className={`h-2.5 w-2.5 rounded-sm ${getProgressColor(score)}`}
         />
       ))}
       {Array.from({ length: emptyBlocks }).map((_, i) => (
         <div 
           key={`empty-${i}`} 
-          className="h-3 w-3 rounded-sm bg-muted"
+          className="h-2.5 w-2.5 rounded-sm bg-muted"
         />
       ))}
     </div>
   );
+}
+
+function isPerfect(explanation: string): boolean {
+  const lower = explanation.toLowerCase();
+  return lower === "perfect" || lower.includes("perfect") || lower === "n/a";
 }
 
 export default function VisualScoreCard({ 
@@ -68,20 +80,43 @@ export default function VisualScoreCard({
           </div>
         </div>
 
-        <div className="space-y-4">
-          {metrics.map((metric, index) => (
-            <div key={index} className="flex items-center justify-between gap-4">
-              <span className="text-sm font-medium min-w-32 shrink-0">
-                {metric.label}:
-              </span>
-              <div className="flex items-center gap-3 flex-1 justify-end">
-                {renderProgressBar(metric.score, metric.maxScore || 10)}
-                <span className={`font-display font-semibold text-sm min-w-12 text-right ${getScoreColor(metric.score)}`}>
-                  {metric.score}/10
-                </span>
+        <div className="space-y-3">
+          {metrics.map((metric, index) => {
+            const perfect = isPerfect(metric.explanation);
+            const needsWork = metric.score < 10 && !perfect;
+            
+            return (
+              <div 
+                key={index} 
+                className={`rounded-lg border p-3 ${needsWork ? getBgColor(metric.score) : 'bg-muted/30 border-transparent'}`}
+              >
+                <div className="flex items-center justify-between gap-4 mb-1">
+                  <span className="text-sm font-medium">
+                    {metric.label}
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {renderProgressBar(metric.score, metric.maxScore || 10)}
+                    <span className={`font-display font-semibold text-sm min-w-10 text-right ${getScoreColor(metric.score)}`}>
+                      {metric.score}/10
+                    </span>
+                  </div>
+                </div>
+                
+                {metric.explanation && (
+                  <div className="flex items-start gap-2 mt-2">
+                    {perfect ? (
+                      <Check className="h-3.5 w-3.5 text-green-500 mt-0.5 shrink-0" />
+                    ) : (
+                      <AlertCircle className="h-3.5 w-3.5 text-muted-foreground mt-0.5 shrink-0" />
+                    )}
+                    <p className={`text-xs ${perfect ? 'text-green-600 dark:text-green-400' : 'text-muted-foreground'}`}>
+                      {metric.explanation}
+                    </p>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {justification && (

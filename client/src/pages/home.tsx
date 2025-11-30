@@ -16,15 +16,20 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
+interface ScoreWithExplanation {
+  score: number;
+  why_not_10: string;
+}
+
 interface CopyAnalysisResult {
   overall_score: number;
   score_justification: string;
   scores: {
-    hook_strength: number;
-    value_clarity: number;
-    emotional_resonance: number;
-    trust_signals: number;
-    cta_effectiveness: number;
+    hook_strength: ScoreWithExplanation;
+    value_clarity: ScoreWithExplanation;
+    emotional_resonance: ScoreWithExplanation;
+    trust_signals: ScoreWithExplanation;
+    cta_effectiveness: ScoreWithExplanation;
   };
   whats_working: {
     element: string;
@@ -106,11 +111,11 @@ export default function Home() {
   const showReport = !!analysisResult && !analyzeMutation.isPending;
 
   const getScoreMetrics = (scores: CopyAnalysisResult["scores"]) => [
-    { label: "Hook Strength", score: scores.hook_strength },
-    { label: "Value Clarity", score: scores.value_clarity },
-    { label: "Emotional Resonance", score: scores.emotional_resonance },
-    { label: "Trust Signals", score: scores.trust_signals },
-    { label: "CTA Effectiveness", score: scores.cta_effectiveness },
+    { label: "Hook Strength", score: scores.hook_strength.score, explanation: scores.hook_strength.why_not_10 },
+    { label: "Value Clarity", score: scores.value_clarity.score, explanation: scores.value_clarity.why_not_10 },
+    { label: "Emotional Resonance", score: scores.emotional_resonance.score, explanation: scores.emotional_resonance.why_not_10 },
+    { label: "Trust Signals", score: scores.trust_signals.score, explanation: scores.trust_signals.why_not_10 },
+    { label: "CTA Effectiveness", score: scores.cta_effectiveness.score, explanation: scores.cta_effectiveness.why_not_10 },
   ];
 
   return (
