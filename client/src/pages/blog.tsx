@@ -1,8 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, BookOpen, Settings } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { Link } from "wouter";
+import Header from "@/components/Header";
 import type { Blog } from "@shared/schema";
 
 function formatDate(date: string | Date | null) {
@@ -27,24 +27,7 @@ export default function BlogList() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Link href="/">
-              <Button variant="ghost" size="icon" data-testid="button-back-home">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <h1 className="font-display text-xl font-semibold">Blog</h1>
-          </div>
-          <Link href="/cms">
-            <Button variant="outline" size="sm" data-testid="link-manage-blog">
-              <Settings className="h-4 w-4 mr-2" />
-              Manage
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <Header />
 
       <main className="container mx-auto px-4 md:px-6 lg:px-8 py-12">
         <div className="max-w-4xl mx-auto">

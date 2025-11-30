@@ -2,8 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useRoute } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, Calendar, Edit2 } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { Link } from "wouter";
+import Header from "@/components/Header";
 import type { Blog } from "@shared/schema";
 
 function formatDate(date: string | Date | null) {
@@ -109,16 +110,7 @@ export default function BlogPost() {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background">
-        <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          <div className="container mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center gap-4">
-            <Link href="/blog">
-              <Button variant="ghost" size="icon" data-testid="button-back-blog">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <div className="h-4 bg-muted rounded w-48 animate-pulse" />
-          </div>
-        </header>
+        <Header />
         <main className="container mx-auto px-4 md:px-6 lg:px-8 py-12">
           <div className="max-w-3xl mx-auto space-y-4 animate-pulse">
             <div className="h-4 bg-muted rounded w-32" />
@@ -135,16 +127,7 @@ export default function BlogPost() {
   if (error || !blog) {
     return (
       <div className="min-h-screen bg-background">
-        <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          <div className="container mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center gap-4">
-            <Link href="/blog">
-              <Button variant="ghost" size="icon" data-testid="button-back-blog">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <span className="font-display text-xl font-semibold">Blog</span>
-          </div>
-        </header>
+        <Header />
         <main className="container mx-auto px-4 md:px-6 lg:px-8 py-12">
           <div className="max-w-3xl mx-auto">
             <Card>
@@ -168,28 +151,19 @@ export default function BlogPost() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 min-w-0">
-            <Link href="/blog">
-              <Button variant="ghost" size="icon" data-testid="button-back-blog">
-                <ArrowLeft className="h-4 w-4" />
-              </Button>
-            </Link>
-            <span className="font-display text-xl font-semibold truncate">
-              {blog.title}
-            </span>
-          </div>
-          <Link href="/cms">
-            <Button variant="ghost" size="icon" data-testid="button-edit-post">
-              <Edit2 className="h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
-      </header>
+      <Header />
 
       <main className="container mx-auto px-4 md:px-6 lg:px-8 py-12">
         <article className="max-w-3xl mx-auto">
+          <div className="mb-6">
+            <Link href="/blog">
+              <Button variant="ghost" size="sm" data-testid="button-back-blog">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Blog
+              </Button>
+            </Link>
+          </div>
+
           {blog.coverImage && (
             <div className="aspect-video mb-8 rounded-xl overflow-hidden">
               <img 
@@ -221,7 +195,7 @@ export default function BlogPost() {
 
           <div className="mt-12 pt-8 border-t">
             <Link href="/blog">
-              <Button variant="outline" data-testid="button-back-to-blog">
+              <Button variant="outline" data-testid="button-back-to-blog-bottom">
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Back to Blog
               </Button>
