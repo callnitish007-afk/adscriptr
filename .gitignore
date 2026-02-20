@@ -4,3 +4,9 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+
+# YouTube bot — sensitive / auto-generated files
+credentials.json
+token.pickle
+bot_state.db
+venv/
